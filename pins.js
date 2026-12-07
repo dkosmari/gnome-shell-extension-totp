@@ -1,5 +1,5 @@
 /*  pins.js
- * Copyright (C) 2025  Daniel K. O.
+ * Copyright (C) 2026  Alexey Vostrikov
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
