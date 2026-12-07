@@ -97,36 +97,15 @@ your administrator for a software-TOTP binding if you want the codes in this ext
 The file can be opened with the folder button in the import dialog, or pasted as text.
 
 
-## Yandex OTP (YAOTP)
+## Yandex ID
 
-This version also supports the `otpauth://yaotp/...` entries that [Yandex
-ID](https://id.yandex.ru) (formerly Yandex.Key) exports, in both of its flavours:
+This extension also reads the `otpauth://yaotp/...` entries that [Yandex
+ID](https://id.yandex.ru) (formerly Yandex.Key) exports. Yandex has used two different
+schemes under that name — one of them a plain RFC 6238, the other a proprietary
+letters-plus-PIN construction — and the extension handles both, choosing between them
+automatically by default.
 
-  - **new (digits)** — plain RFC 6238 over the whole exported secret: SHA-1, 6-digit
-    code, 30 s period, no PIN. This is what the Yandex ID app shows for the account
-    itself.
-  - **old (letters)** — Yandex's proprietary scheme, which is *not* RFC 6238: the key is
-    `SHA-256(pin || secret)`, the HMAC-SHA-256 output is truncated to 64 bits, and the
-    code consists of lowercase letters (`a`..`z`). The PIN is mandatory and Yandex never
-    exports it, so it is asked for during import (and re-asked when its length is wrong)
-    and stored inside the encrypted secret value — not in the item attributes, which can
-    be listed without unlocking the collection.
-
-The export's own parameters are not reliable (`chars=alpha` was seen on an entry that
-shows digits), so the scheme is a setting: *Yandex scheme* → `Auto`, `Letters (old, with
-PIN)` or `Digits (new)`. `Auto` guesses from the shape of the secret — the 18-byte form
-whose checksum does not verify, which is what the file export produces, is treated as
-digits; 16-byte QR secrets and 26-byte secrets with a valid checksum as letters.
-
-Secret lengths accepted: 16 bytes (QR, letters scheme), 18 bytes (file export) and 26
-bytes and longer (key + user id + PIN length + a 13-bit checksum, which is verified).
-
-The letters scheme follows the reference implementations in
-[KeeYaOtp](https://github.com/norblik/KeeYaOtp),
-[libcotp](https://github.com/paolostivanin/libcotp) and
-[Aegis](https://github.com/beemdevelopment/Aegis), and is checked against the published
-Aegis test vectors. Tests live in `tests/` and run with, for example,
-`gjs -m tests/yaotp_test.js`.
+See the [Yandex OTP](yaotp.md) document for more details.
 
 
 ## Related extensions
