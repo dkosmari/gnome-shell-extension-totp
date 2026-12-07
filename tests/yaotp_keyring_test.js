@@ -1,5 +1,11 @@
-/* Сквозная проверка YAOTP через связку ключей: запись, чтение, PIN, удаление.
- * Временные элементы удаляются в конце. */
+/*  yaotp_keyring_test.js
+ * Copyright (C) 2026  Alexey Vostrikov
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/* End-to-end YAOTP check through the keyring: writing, reading, PIN, deletion.
+ * Temporary items are removed at the end. */
 
 import system from 'system';
 
@@ -14,7 +20,7 @@ Gio._promisify(Secret, 'password_lookup', 'password_lookup_finish');
 Gio._promisify(Secret, 'password_search', 'password_search_finish');
 Gio._promisify(Secret, 'password_store', 'password_store_finish');
 
-// Схема без атрибута pin: PIN обязан ехать внутри секрета.
+// A schema without the pin attribute: the PIN has to travel inside the secret.
 const SCHEMA = new Secret.Schema('org.gnome.shell.extensions.totp',
                                  Secret.SchemaFlags.NONE,
                                  {
@@ -27,7 +33,7 @@ const SCHEMA = new Secret.Schema('org.gnome.shell.extensions.totp',
                                      algorithm : Secret.SchemaAttributeType.STRING
                                  });
 
-// Схема со старым атрибутом pin — для проверки совместимости.
+// A schema with the legacy pin attribute, for the compatibility check.
 const LEGACY_SCHEMA = new Secret.Schema('org.gnome.shell.extensions.totp',
                                         Secret.SchemaFlags.NONE,
                                         {
@@ -49,7 +55,7 @@ function check(name, got, expected) {
     const ok = JSON.stringify(got) === JSON.stringify(expected);
     if (!ok)
         ++failures;
-    print(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : `: получено ${JSON.stringify(got)}, ожидается ${JSON.stringify(expected)}`}`);
+    print(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : `: got ${JSON.stringify(got)}, expected ${JSON.stringify(expected)}`}`);
 }
 
 const created = [];
@@ -65,7 +71,7 @@ async function lookup(name) {
 }
 
 try {
-    // ---------- 1. PIN хранится внутри значения ----------
+    // ---------- 1. The PIN is stored inside the value ----------
     const name1 = `yaotp-a-${STAMP}`;
     const source = new YaOTP({ secret: SECRET, pin: '7586', digits: 8,
                                scheme: 'alpha', name: name1, issuer: 'YandexTest' });
@@ -73,14 +79,14 @@ try {
     created.push(name1);
 
     const back = await lookup(name1);
-    check('запись найдена', !!back, true);
-    check('PIN НЕ в атрибутах', 'pin' in back.attrs, false);
-    check('PIN восстановлен из значения', back.otp.pin, '7586');
-    check('секрет восстановлен', back.otp.secret, SECRET);
-    check('код считается', back.otp.code(1581064020), 'oactmacq');
-    check('схема', back.otp.resolved_scheme, 'alpha');
+    check('the entry was found', !!back, true);
+    check('the PIN is NOT in the attributes', 'pin' in back.attrs, false);
+    check('the PIN came back from the value', back.otp.pin, '7586');
+    check('the secret came back', back.otp.secret, SECRET);
+    check('a code is produced', back.otp.code(1581064020), 'oactmacq');
+    check('the scheme', back.otp.resolved_scheme, 'alpha');
 
-    // ---------- 2. Новая схема: PIN не нужен ----------
+    // ---------- 2. The new scheme: no PIN needed ----------
     const name2 = `yaotp-b-${STAMP}`;
     const digit = new YaOTP({ secret: 'OTPIGD4VRG7AVUDSII24FMESNSWZK', digits: 6,
                               scheme: 'digit', name: name2, issuer: 'YandexTest' });
@@ -88,11 +94,11 @@ try {
     created.push(name2);
 
     const back2 = await lookup(name2);
-    check('новая схема: PIN пуст', back2.otp.pin, '');
-    check('новая схема: не требует PIN', back2.otp.needs_pin(), false);
-    check('новая схема: код', back2.otp.code(1764000000), '191379');
+    check('the new scheme: the PIN is empty', back2.otp.pin, '');
+    check('the new scheme: no PIN required', back2.otp.needs_pin(), false);
+    check('the new scheme: the code', back2.otp.code(1764000000), '191379');
 
-    // ---------- 3. Совместимость: старая запись с PIN в атрибутах ----------
+    // ---------- 3. Compatibility: an old entry with the PIN in its attributes ----------
     const name3 = `yaotp-legacy-${STAMP}`;
     await Secret.password_store(LEGACY_SCHEMA,
                                 {
@@ -105,19 +111,19 @@ try {
     created.push(name3);
 
     const back3 = await lookup(name3);
-    check('старая запись: PIN из атрибута', back3.otp.pin, '7586');
-    check('старая запись: код считается', back3.otp.code(1581064020), 'oactmacq');
+    check('the old entry: the PIN comes from the attribute', back3.otp.pin, '7586');
+    check('the old entry: a code is produced', back3.otp.code(1581064020), 'oactmacq');
 
-    // ---------- 4. Правка переносит PIN в значение и убирает атрибут ----------
+    // ---------- 4. An edit moves the PIN into the value and drops the attribute ----------
     const edited = new YaOTP({ secret: SECRET, pin: '4321', digits: 8,
                                scheme: 'alpha', name: name3, issuer: 'YandexTest' });
     await SecretUtils.updateOTPItem(back3.otp, edited);
     const after = await lookup(name3);
-    check('после правки: PIN из значения', after.otp.pin, '4321');
-    check('после правки: атрибута pin нет', 'pin' in after.attrs, false);
+    check('after the edit: the PIN comes from the value', after.otp.pin, '4321');
+    check('after the edit: there is no pin attribute', 'pin' in after.attrs, false);
 }
 catch (e) {
-    print('ОШИБКА: ' + e.message);
+    print('ERROR: ' + e.message);
     print(e.stack);
     ++failures;
 }
@@ -129,14 +135,14 @@ finally {
                 await SecretUtils.removeOTPItem(new YaOTP(found.attrs));
         }
         catch (e) {
-            print(`не удалить ${name}: ${e.message}`);
+            print(`could not remove ${name}: ${e.message}`);
             ++failures;
         }
     }
     const left = (await SecretUtils.getOTPItems())
           .filter(i => created.includes(i.get_attributes().name));
-    check('временные элементы удалены', left.length, 0);
+    check('the temporary entries are gone', left.length, 0);
 }
 
-print(`\nИтого: ${failures == 0 ? 'все проверки пройдены' : failures + ' провалов'}`);
+print(`\nTotal: ${failures == 0 ? 'all checks passed' : failures + ' failure(s)'}`);
 system.exit(failures ? 1 : 0);

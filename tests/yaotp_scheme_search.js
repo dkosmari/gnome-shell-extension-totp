@@ -1,14 +1,20 @@
-/* Поиск фактической схемы кода Яндекс ID по коду из приложения.
+/*  yaotp_scheme_search.js
+ * Copyright (C) 2026  Alexey Vostrikov
  *
- * Использование:
- *   gjs -m tests/yaotp_scheme_search.js <файл-с-URI> [--now <unix-время>]
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/* Works out which scheme a Yandex ID code really uses, from a code the app is showing.
  *
- * Скрипт спрашивает PIN и код, который сейчас показывает приложение, и
- * перебирает варианты: производные ключа (с PIN и без), SHA-256/SHA-1,
- * усечение 64- и 31-битное, коды десятичные и base-26, периоды 30 и 60 с
- * окном по времени (часы телефона могут убегать).
+ * Usage:
+ *   gjs -m tests/yaotp_scheme_search.js <file-with-URI> [--now <unix-time>]
  *
- * --now и --code позволяют прогнать самопроверку на опубликованных векторах.
+ * The script asks for the PIN and for the code the app shows right now, then walks the
+ * possibilities: key derivations (with and without the PIN), SHA-256/SHA-1, 64- and
+ * 31-bit truncation, decimal and base-26 codes, periods of 30 and 60 seconds, with a
+ * time window (a phone clock can drift).
+ *
+ * --now and --code allow a self-check against the published vectors.
  */
 
 import GLib from "gi://GLib";
@@ -22,7 +28,7 @@ function read_line(prompt) {
     const ch = GLib.IOChannel.unix_new(0);
     const [status, line] = ch.read_line();
     if (status != 1 || line === null)
-        throw new Error('ввод прерван');
+        throw new Error('input interrupted');
     return line.replace(/[\r\n]+$/, '');
 }
 
@@ -57,8 +63,8 @@ function counter_bytes(counter) {
 }
 
 
-// 64-битная выборка: offset = mac[31] & 0x0f, 8 байт, старший бит сброшен.
-// Для коротких MAC (SHA-1, 20 байт) выборка может выйти за пределы — тогда null.
+// The 64-bit dynamic truncation: offset = mac[31] & 0x0f, 8 bytes, top bit cleared.
+// For a short MAC (SHA-1, 20 bytes) the slice can run past the end — then null.
 function truncate64(mac) {
     const offset = mac[mac.length - 1] & 0x0f;
     if (offset + 8 > mac.length)
@@ -70,7 +76,7 @@ function truncate64(mac) {
 }
 
 
-// 31-битная выборка из RFC 4226 (нужны 4 байта от offset, иначе null).
+// The 31-bit dynamic truncation from RFC 4226 (needs 4 bytes from the offset, else null).
 function truncate31(mac) {
     const offset = mac[mac.length - 1] & 0x0f;
     if (offset + 4 > mac.length)
@@ -112,13 +118,13 @@ function key_candidates(secret_bytes, pin_text, pin_length) {
     const hash = sha256(with_pin);
     list.push({ name: `SHA256(pin||key) [pin=${pin.length}]`, bytes: hash });
     if (hash[0] == 0)
-        list.push({ name: `SHA256(pin||key) без нулевого байта (31)`, bytes: hash.subarray(1) });
+        list.push({ name: `SHA256(pin||key) without the leading zero byte (31)`, bytes: hash.subarray(1) });
 
-    // Варианты без PIN: секрет как ключ.
-    list.push({ name: 'key без PIN (16)', bytes: key16 });
-    list.push({ name: 'весь секрет как ключ', bytes: secret_bytes });
+    // Variants without the PIN: the secret is the key.
+    list.push({ name: 'key without the PIN (16)', bytes: key16 });
+    list.push({ name: 'the whole secret as the key', bytes: secret_bytes });
 
-    // PIN как UTF-16 и с солью из секрета.
+    // The PIN as UTF-16 and salted with the secret.
     const pin16 = new Uint8Array(pin_text.length * 2);
     for (let i = 0; i < pin_text.length; ++i) {
         pin16[2 * i] = pin_text.charCodeAt(i) & 0xff;
@@ -167,7 +173,7 @@ function main() {
     if (uri_file) {
         const [ok, contents] = GLib.file_get_contents(uri_file);
         if (!ok)
-            throw new Error(`не прочитать файл ${uri_file}`);
+            throw new Error(`cannot read ${uri_file}`);
         uri = new TextDecoder().decode(contents).trim().split('\n')[0];
     }
     else {
@@ -176,18 +182,18 @@ function main() {
 
     const params = parse_uri(uri);
     const secret_bytes = Base32.decode(params.secret.replace(/\s/g, ''), false);
-    print(`секрет: ${params.secret} (${secret_bytes.length} байт), экспорт: ` +
+    print(`secret: ${params.secret} (${secret_bytes.length} bytes), export: ` +
           `chars=${params.chars || '-'} length=${params.length || '-'} ` +
           `pin_length=${params.pin_length || '-'}`);
 
-    const pin = pin_override !== null ? pin_override : read_line('PIN из приложения: ');
+    const pin = pin_override !== null ? pin_override : read_line('PIN from the app: ');
     const raw_code = given_code === null
-          ? read_line('Код, который сейчас показывает приложение: ')
+          ? read_line('The code the app shows right now: ')
           : given_code;
-    // В приложении код могут показывать с пробелом посередине.
+    // The app may show the code with a space in the middle.
     const app_code = raw_code.replace(/[\s-]/g, '');
 
-    print(`время: ${now}, код приложения: ${app_code}\n`);
+    print(`time: ${now}, app code: ${app_code}\n`);
 
     const keys = key_candidates(secret_bytes, pin, params.pin_length);
     const algos = [
@@ -212,16 +218,16 @@ function main() {
                     const candidates = [];
                     if (v64 !== null) {
                         candidates.push(
-                            [`base26/8 (эталон KeeYaOtp)`, base26(v64, 8)],
+                            [`base26/8 (the KeeYaOtp reference)`, base26(v64, 8)],
                             [`base26/6`, base26(v64, 6)],
-                            [`base26/8, последние 6`, base26(v64, 8).slice(-6)],
-                            [`10-ричный/6 из 64-бит`, decimal(v64, 6)],
-                            [`10-ричный/8 из 64-бит`, decimal(v64, 8)]);
+                            [`base26/8, the last 6`, base26(v64, 8).slice(-6)],
+                            [`decimal/6 from 64 bits`, decimal(v64, 6)],
+                            [`decimal/8 from 64 bits`, decimal(v64, 8)]);
                     }
                     if (v31 !== null) {
                         candidates.push(
-                            [`10-ричный/6 из 31-бит (RFC 4226)`, decimal(v31, 6)],
-                            [`10-ричный/8 из 31-бит`, decimal(v31, 8)]);
+                            [`decimal/6 from 31 bits (RFC 4226)`, decimal(v31, 6)],
+                            [`decimal/8 from 31 bits`, decimal(v31, 8)]);
                     }
 
                     for (const [scheme, code] of candidates) {
@@ -234,14 +240,14 @@ function main() {
     }
 
     if (!matches.length) {
-        print('СОВПАДЕНИЙ НЕТ. Проверяемые варианты:');
+        print('NO MATCH. The variants tried:');
         for (const key of keys)
-            print(`  ключ: ${key.name} (${key.bytes.length} байт)`);
-        print('  алгоритмы: SHA-256, SHA-1; периоды: 30/60/15 с; окно ±10 периодов');
-        print('  коды: base26/8, base26/6, 10-ричные 6/8 из 64- и 31-битного усечения');
+            print(`  key: ${key.name} (${key.bytes.length} bytes)`);
+        print('  algorithms: SHA-256, SHA-1; periods: 30/60/15 s; window +/-10 periods');
+        print('  codes: base26/8, base26/6, decimal 6/8 from 64- and 31-bit truncation');
 
-        // Диагностика: что мы получаем на текущий момент по каждому варианту.
-        print('\nНаши коды для текущей эпохи (для сверки глазами):');
+        // Diagnostics: what each variant produces right now.
+        print('\nOur codes for the current epoch (for a visual comparison):');
         const key = keys[0];
         for (const [algo_name, algo] of algos) {
             for (const period of periods) {
@@ -253,18 +259,18 @@ function main() {
                 if (v64 !== null)
                     parts.push(`base26/8=${base26(v64, 8)}`,
                                `base26/6=${base26(v64, 6)}`,
-                               `10-ричный/6=${decimal(v64, 6)}`);
+                               `decimal/6=${decimal(v64, 6)}`);
                 if (v31 !== null)
-                    parts.push(`10-ричный/6-31бит=${decimal(v31, 6)}`);
-                print(`  ${algo_name} период ${period}: ` + parts.join('  '));
+                    parts.push(`decimal/6-31bit=${decimal(v31, 6)}`);
+                print(`  ${algo_name} period ${period}: ` + parts.join('  '));
             }
         }
         return 1;
     }
 
-    print('НАЙДЕННЫЕ ВАРИАНТЫ (все дают код приложения):');
+    print('MATCHES (all of them produce the app code):');
     for (const m of matches)
-        print(`  ${m.scheme} | ${m.algo} | период ${m.period} | сдвиг ${m.delta} | ключ: ${m.key}`);
+        print(`  ${m.scheme} | ${m.algo} | period ${m.period} | shift ${m.delta} | key: ${m.key}`);
     return 0;
 }
 

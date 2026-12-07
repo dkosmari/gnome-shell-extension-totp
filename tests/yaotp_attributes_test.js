@@ -1,5 +1,11 @@
-/* Проверка пути «атрибуты libsecret -> объект -> код», как это делают
- * indicator.js и prefs.js (без обращения к связке ключей). */
+/*  yaotp_attributes_test.js
+ * Copyright (C) 2026  Alexey Vostrikov
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/* Checks the "libsecret attributes -> object -> code" path the way indicator.js and
+ * prefs.js do it (without touching the keyring). */
 
 import system from 'system';
 
@@ -10,10 +16,10 @@ function check(name, got, expected) {
     const ok = got === expected;
     if (!ok)
         ++failures;
-    print(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : `: получено ${JSON.stringify(got)}, ожидалось ${JSON.stringify(expected)}`}`);
+    print(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : `: got ${JSON.stringify(got)}, expected ${JSON.stringify(expected)}`}`);
 }
 
-// libsecret отдаёт все атрибуты строками.
+// libsecret hands every attribute back as a string.
 const attributes = {
     type: 'YAOTP',
     issuer: 'Yandex',
@@ -26,43 +32,43 @@ const attributes = {
     secret: 'LA2V6KMCGYMWWVEW64RNP3JA3IAAAAAAHTSG4HRZPI',
 };
 
-// Запись без атрибута scheme (создана прошлой версией расширения) должна
-// работать за счёт автоопределения.
+// An entry without the scheme attribute (written by an earlier version of the extension)
+// has to work through auto-detection.
 const legacy_attributes = { ...attributes };
 delete legacy_attributes.scheme;
 
 const otp = new YaOTP(attributes);
 
-// fields()/code() затирают секрет по замыслу (как в otp.js), поэтому поля
-// снимаем до вычисления кода.
+// fields()/code() wipe the secret on purpose (as in otp.js), so the fields are taken
+// before the code is computed.
 const fields = otp.fields_non_destructive();
 
-check('код из атрибутов', otp.code(1581064020), 'oactmacq');
-check('тип', otp.type, 'YAOTP');
-check('время-зависимый (есть period)', otp.period, 30);
-check('секрет затёрт после выдачи кода', /^A+$/.test(otp.secret), true);
+check('code from attributes', otp.code(1581064020), 'oactmacq');
+check('type', otp.type, 'YAOTP');
+check('time-based (period present)', otp.period, 30);
+check('secret wiped after the code was handed out', /^A+$/.test(otp.secret), true);
 check('round-trip: secret', fields.secret, attributes.secret);
 check('round-trip: pin', fields.pin, '7586');
 check('round-trip: scheme', fields.scheme, 'alpha');
 check('round-trip: digits', fields.digits, '8');
 check('round-trip: algorithm', fields.algorithm, 'SHA-256');
 
-check('старая запись без scheme читается',
+check('an old entry without scheme still reads',
       new YaOTP(legacy_attributes).code(1581064020), 'oactmacq');
 
-// Повторная сборка из полей (как при редактировании записи).
+// Rebuilding from the fields (as when an entry is edited).
 const again = new YaOTP(fields);
-check('код после round-trip', again.code(1581090810), 'wemdwrix');
+check('code after the round-trip', again.code(1581090810), 'wemdwrix');
 
-// Код должен обновляться со временем. Каждый вызов code() затирает секрет,
-// поэтому на каждую проверку создаём новый объект.
+// The code must follow time. Every code() call wipes the secret, so each check builds a
+// fresh object.
 function code_at(t) {
     return new YaOTP(attributes).code(t);
 }
 const t1 = 1581064020;
-check('код в следующем периоде отличается', code_at(t1) !== code_at(t1 + 30), true);
-check('код повторяем в том же периоде', code_at(t1), 'oactmacq');
+check('the next period gives a different code', code_at(t1) !== code_at(t1 + 30), true);
+check('the same period repeats the code', code_at(t1), 'oactmacq');
 
-print(`\nИтого: ${failures == 0 ? 'все проверки пройдены' : failures + ' провалов'}`);
+print(`\nTotal: ${failures == 0 ? 'all checks passed' : failures + ' failure(s)'}`);
 if (failures)
     system.exit(1);

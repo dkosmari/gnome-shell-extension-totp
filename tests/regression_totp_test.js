@@ -1,5 +1,11 @@
-/* Регрессия: существующие записи (TOTP/HOTP) по-прежнему читаются и дают коды
- * после добавления YAOTP. Ничего не изменяет. */
+/*  regression_totp_test.js
+ * Copyright (C) 2026  Alexey Vostrikov
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/* Regression: existing entries (TOTP/HOTP) still read and produce codes after YAOTP was
+ * added. Changes nothing. */
 
 import system from 'system';
 
@@ -10,7 +16,7 @@ import YaOTP from '../yaotp.js';
 
 let failures = 0;
 const items = await SecretUtils.getOTPItems();
-print(`найдено записей: ${items.length}`);
+print(`entries found: ${items.length}`);
 
 for (const item of items) {
     const attrs = item.get_attributes();
@@ -26,7 +32,7 @@ for (const item of items) {
         otp = new YaOTP(attrs);
 
     if (!otp) {
-        print(`FAIL  неизвестный тип ${type}: ${label}`);
+        print(`FAIL  unknown type ${type}: ${label}`);
         ++failures;
         continue;
     }
@@ -35,7 +41,7 @@ for (const item of items) {
         otp.secret = await SecretUtils.getSecret(otp);
         let code;
         if (type == 'HOTP')
-            code = '(HOTP, счётчик не трогаем)';
+            code = '(HOTP, counter left untouched)';
         else
             code = otp.code();
         print(`PASS  ${type.padEnd(5)} ${label} -> ${code}`);
@@ -46,5 +52,5 @@ for (const item of items) {
     }
 }
 
-print(`\nИтого: ${failures == 0 ? 'все записи в порядке' : failures + ' проблем'}`);
+print(`\nTotal: ${failures == 0 ? 'all entries are fine' : failures + ' problem(s)'}`);
 system.exit(failures ? 1 : 0);
