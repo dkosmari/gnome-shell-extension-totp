@@ -73,7 +73,7 @@ class ScrollableMenuSection extends PopupMenu.PopupMenuSection {
     updateMaxHeight()
     {
         let area = Main.layoutManager.getWorkAreaForMonitor(Main.layoutManager.primaryIndex);
-        let max_height = Math.round(area.height * 0.6);
+        let max_height = Math.round(area.height * 0.8);
         let [, height] = this.box.get_preferred_height(-1);
         this.actor.vscrollbar_policy =
             height > max_height ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
