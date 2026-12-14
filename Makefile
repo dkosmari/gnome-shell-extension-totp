@@ -42,7 +42,9 @@ EXTRA_DIST := \
 	AUTHORS \
 	COPYING \
 	prefs.css \
-	README.md
+	README.md \
+	steam.md \
+	yaotp.md
 
 
 .PHONY: all clean install update-po
