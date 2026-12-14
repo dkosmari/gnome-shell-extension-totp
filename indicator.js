@@ -51,6 +51,38 @@ function makeLabel({issuer, name})
 }
 
 
+// A menu section that scrolls its items when they don't fit on the screen,
+// instead of letting the menu grow past the bottom edge.
+class ScrollableMenuSection extends PopupMenu.PopupMenuSection {
+
+    constructor()
+    {
+        super();
+
+        let scroll = new St.ScrollView({
+            hscrollbar_policy: St.PolicyType.NEVER,
+            vscrollbar_policy: St.PolicyType.NEVER,
+        });
+        scroll.add_child(this.box);
+        scroll._delegate = this;
+        this.actor = scroll;
+    }
+
+    // Must be called when the menu opens: cap the height to a fraction of the
+    // work area, and only reserve space for a scrollbar when one is needed.
+    updateMaxHeight()
+    {
+        let area = Main.layoutManager.getWorkAreaForMonitor(Main.layoutManager.primaryIndex);
+        let max_height = Math.round(area.height * 0.6);
+        let [, height] = this.box.get_preferred_height(-1);
+        this.actor.vscrollbar_policy =
+            height > max_height ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
+        this.actor.style = `max-height: ${max_height}px`;
+    }
+
+}
+
+
 export default
 class Indicator extends PanelMenu.Button {
 
@@ -62,6 +94,7 @@ class Indicator extends PanelMenu.Button {
     #ext;
     #lock_item;
     #otp_items = [];
+    #otp_section;
     #unlock_item;
 
 
@@ -92,6 +125,9 @@ class Indicator extends PanelMenu.Button {
                             'preferences-other-symbolic');
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(_('OTP Secrets')));
+
+        this.#otp_section = new ScrollableMenuSection();
+        this.menu.addMenuItem(this.#otp_section);
 
         Main.panel.addToStatusArea(ext.uuid, this);
     }
@@ -129,6 +165,7 @@ class Indicator extends PanelMenu.Button {
                     this.clearOTPItems();
                 else
                     await this.refreshOTPItems();
+                this.#otp_section.updateMaxHeight();
             } else
                 this.clearOTPItems();
         }
@@ -193,9 +230,9 @@ class Indicator extends PanelMenu.Button {
                 if (otp == null)
                     throw Error(`BUG: args.type is ${args.type}`);
                 let label = makeLabel(otp);
-                let item = this.menu.addAction(label,
-                                               this.copyCode.bind(this, otp),
-                                               'edit-copy-symbolic');
+                let item = this.#otp_section.addAction(label,
+                                                       this.copyCode.bind(this, otp),
+                                                       'edit-copy-symbolic');
                 this.#otp_items.push(item);
             });
         }
