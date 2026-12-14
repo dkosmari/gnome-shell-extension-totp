@@ -1845,6 +1845,27 @@ class OptionsGroup extends Adw.PreferencesGroup {
                       Gio.SettingsBindFlags.DEFAULT);
 
         this.add(cb_clear_delay);
+
+        const menu_max_height = new SpinRow({
+            title: _('Menu maximum height'),
+            subtitle: _('Maximum height of the OTP secrets menu, as a percentage of the screen height.'),
+            tooltip_text: _('When the list of OTP secrets would exceed this height, it becomes scrollable instead of letting the menu grow past the bottom of the screen.'),
+            adjustment: new Gtk.Adjustment({
+                value: 80,
+                lower: 10,
+                upper: 100,
+                step_increment: 5,
+                page_increment: 10,
+            }),
+            numeric: true,
+            width_chars: 5,
+            value: 80,
+        });
+        settings.bind('menu-max-height',
+                      menu_max_height, 'value',
+                      Gio.SettingsBindFlags.DEFAULT);
+
+        this.add(menu_max_height);
     }
 
 

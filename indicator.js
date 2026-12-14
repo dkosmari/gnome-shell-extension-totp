@@ -70,10 +70,10 @@ class ScrollableMenuSection extends PopupMenu.PopupMenuSection {
 
     // Must be called when the menu opens: cap the height to a fraction of the
     // work area, and only reserve space for a scrollbar when one is needed.
-    updateMaxHeight()
+    updateMaxHeight(percent = 80)
     {
         let area = Main.layoutManager.getWorkAreaForMonitor(Main.layoutManager.primaryIndex);
-        let max_height = Math.round(area.height * 0.8);
+        let max_height = Math.round(area.height * percent / 100);
         let [, height] = this.box.get_preferred_height(-1);
         this.actor.vscrollbar_policy =
             height > max_height ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
@@ -165,7 +165,8 @@ class Indicator extends PanelMenu.Button {
                     this.clearOTPItems();
                 else
                     await this.refreshOTPItems();
-                this.#otp_section.updateMaxHeight();
+                this.#otp_section.updateMaxHeight(
+                    this.#ext.getSettings().get_uint('menu-max-height'));
             } else
                 this.clearOTPItems();
         }
