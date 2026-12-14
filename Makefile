@@ -23,11 +23,15 @@ EXTRA_SOURCES := \
 	indicator.js \
 	myAlertDialog.js \
 	myEntryRow.js \
+	myFileDialog.js \
 	mySpinRow.js \
 	secretUtils.js \
 	hotp.js \
 	otp.js \
-	totp.js
+	totp.js \
+	importers.js \
+	pins.js \
+	yaotp.js
 
 
 GRESOURCE_XML := icons.gresource.xml
@@ -39,7 +43,9 @@ EXTRA_DIST := \
 	AUTHORS \
 	COPYING \
 	prefs.css \
-	README.md
+	README.md \
+	steam.md \
+	yaotp.md
 
 
 .PHONY: all clean install update-po

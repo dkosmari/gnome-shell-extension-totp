@@ -33,7 +33,8 @@ class SpinRow extends Adw.ActionRow {
                     )
                 }
             },
-            this);
+            this
+        );
     }
 
 
