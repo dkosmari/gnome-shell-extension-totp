@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-14 21:54-0300\n"
+"POT-Creation-Date: 2026-12-14 22:22-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -135,7 +135,7 @@ msgstr ""
 msgid "The hash algorithm used to generate codes."
 msgstr ""
 
-#: prefs.js:496 prefs.js:1143 prefs.js:1729 myFileDialog.js:61
+#: prefs.js:496 prefs.js:1143 prefs.js:1729 myFileDialog.js:60
 msgid "_Cancel"
 msgstr ""
 
@@ -159,7 +159,7 @@ msgstr ""
 msgid "QR code"
 msgstr ""
 
-#: prefs.js:858 myAlertDialog.js:63
+#: prefs.js:858 myAlertDialog.js:61
 msgid "_Close"
 msgstr ""
 
@@ -417,7 +417,7 @@ msgstr ""
 msgid "Error copying the OTP authentication code."
 msgstr ""
 
-#: myFileDialog.js:46
+#: myFileDialog.js:45
 msgid "_Open"
 msgstr ""
 

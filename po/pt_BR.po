@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-14 21:54-0300\n"
+"POT-Creation-Date: 2026-12-14 22:22-0300\n"
 "PO-Revision-Date: 2025-12-25 09:49-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
@@ -138,7 +138,7 @@ msgstr "Algorítimo"
 msgid "The hash algorithm used to generate codes."
 msgstr "O algorítimo usado para gerar códigos."
 
-#: prefs.js:496 prefs.js:1143 prefs.js:1729 myFileDialog.js:61
+#: prefs.js:496 prefs.js:1143 prefs.js:1729 myFileDialog.js:60
 msgid "_Cancel"
 msgstr "_Cancelar"
 
@@ -162,7 +162,7 @@ msgstr "Código OTP copiado para a área de transferência."
 msgid "QR code"
 msgstr "Código QR"
 
-#: prefs.js:858 myAlertDialog.js:63
+#: prefs.js:858 myAlertDialog.js:61
 msgid "_Close"
 msgstr "_Fechar"
 
@@ -438,7 +438,7 @@ msgstr "Erro obtendo itens OTP."
 msgid "Error copying the OTP authentication code."
 msgstr "Erro copiando código de autenticação OTP."
 
-#: myFileDialog.js:46
+#: myFileDialog.js:45
 msgid "_Open"
 msgstr ""
 
