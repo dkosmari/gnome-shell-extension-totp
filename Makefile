@@ -23,6 +23,7 @@ EXTRA_SOURCES := \
 	indicator.js \
 	myAlertDialog.js \
 	myEntryRow.js \
+	myFileDialog.js \
 	mySpinRow.js \
 	secretUtils.js \
 	hotp.js \

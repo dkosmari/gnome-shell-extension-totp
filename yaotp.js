@@ -43,20 +43,20 @@ import * as OTP from './otp.js';
 const _ = x => x;
 
 
-const KEY_BYTES       = 16;
-const FULL_SECRET     = 26;    // key + user id + pin length + checksum
-const SHORT_SECRET    = 18;    // key + pin length + checksum (file export)
+const KEY_BYTES          = 16;
+const FULL_SECRET        = 26;    // key + user id + pin length + checksum
+const SHORT_SECRET       = 18;    // key + pin length + checksum (file export)
 const DEFAULT_DIGITS_OLD = 8;
 const DEFAULT_DIGITS_NEW = 6;
-const DEFAULT_PERIOD  = 30;
-const DEFAULT_ISSUER  = 'Yandex';
-const DEFAULT_PIN_MIN = 4;
-const DEFAULT_PIN_MAX = 16;
+const DEFAULT_PERIOD     = 30;
+const DEFAULT_ISSUER     = 'Yandex';
+const DEFAULT_PIN_MIN    = 4;
+const DEFAULT_PIN_MAX    = 16;
 
 // Values of the "scheme" attribute; AUTO is what a fresh import gets.
-const SCHEME_AUTO  = 'auto';
-const SCHEME_OLD   = 'alpha';   // letters, PIN, Yandex.Key
-const SCHEME_NEW   = 'digit';   // digits, RFC 6238, Yandex ID
+const SCHEME_AUTO = 'auto';
+const SCHEME_OLD  = 'alpha';   // letters, PIN, Yandex.Key
+const SCHEME_NEW  = 'digit';   // digits, RFC 6238, Yandex ID
 
 const SCHEMES = [SCHEME_AUTO, SCHEME_OLD, SCHEME_NEW];
 
@@ -441,8 +441,8 @@ class YaOTP extends OTP.OTP {
         const counter_bytes = hex_to_bytes(counter_hex);
 
         const mac_hex = GLib.compute_hmac_for_bytes(GLib.ChecksumType.SHA1,
-                                                     secret_bytes,
-                                                     counter_bytes);
+                                                    secret_bytes,
+                                                    counter_bytes);
         const mac = hex_to_bytes(mac_hex);
 
         // RFC 4226, section 5.3: 31-bit dynamic truncation
@@ -487,8 +487,8 @@ class YaOTP extends OTP.OTP {
         const counter_bytes = hex_to_bytes(counter_hex);
 
         const mac_hex = GLib.compute_hmac_for_bytes(GLib.ChecksumType.SHA256,
-                                                     key_hash,
-                                                     counter_bytes);
+                                                    key_hash,
+                                                    counter_bytes);
         const mac = hex_to_bytes(mac_hex);
         key_hash.fill(0);
 
@@ -601,6 +601,3 @@ function normalize_scheme(value)
             throw new Error(_('Unknown scheme:') + ` ${value}`);
     }
 }
-
-
-export {SCHEME_AUTO, SCHEME_OLD, SCHEME_NEW, SCHEMES};

@@ -22,19 +22,19 @@ import * as Base32      from './base32.js';
 import HOTP             from './hotp.js';
 import MyAlertDialog    from './myAlertDialog.js';
 import MyEntryRow       from './myEntryRow.js';
+import MyFileDialog     from './myFileDialog.js';
 import MySpinRow        from './mySpinRow.js';
 import * as SecretUtils from './secretUtils.js';
 import TOTP             from './totp.js';
 import YaOTP            from './yaotp.js';
-import {extract_uris, otp_from_uri} from './importers.js';
-import {ask_pin}        from './pins.js';
+import * as Importers   from './importers.js';
+import * as Pins        from './pins.js';
 
 
 Gio._promisify(Gio.Subprocess.prototype, 'communicate_async', 'communicate_finish');
 Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async', 'communicate_utf8_finish');
 Gio._promisify(Gdk.Clipboard.prototype, 'read_text_async', 'read_text_finish');
 Gio._promisify(Gdk.Clipboard.prototype, 'read_texture_async', 'read_texture_finish');
-Gio._promisify(Gtk.FileDialog.prototype, 'open', 'open_finish');
 
 const AlertDialog = Gtk.AlertDialog ?? MyAlertDialog;
 Gio._promisify(AlertDialog.prototype, 'choose', 'choose_finish');
@@ -43,6 +43,8 @@ const EntryRow = Adw.EntryRow ?? MyEntryRow;
 
 const SpinRow = Adw.SpinRow ?? MySpinRow;
 
+const FileDialog = Gtk.FileDialog ?? MyFileDialog;
+Gio._promisify(FileDialog.prototype, 'open', 'open_finish');
 
 function joinLabel(issuer, name)
 {
@@ -121,55 +123,67 @@ function makeStringList(...strings)
 
 function dict2OTP(dict)
 {
-    if (dict.type == 'TOTP')
-        return new TOTP(dict);
-    if (dict.type == 'HOTP')
-        return new HOTP(dict);
-    if (dict.type == 'YAOTP')
-        return new YaOTP(dict);
-    throw new Error(`dict is ${dict}`);
+    switch (dict.type) {
+        case 'TOTP':
+            return new TOTP(dict);
+        case 'HOTP':
+            return new HOTP(dict);
+        case 'YAOTP':
+            return new YaOTP(dict);
+        default:
+            throw new Error(`dict is ${dict}`);
+    }
 }
 
 
 // YAOTP is time-based, like TOTP
 function is_time_based(type)
 {
-    return type == 'TOTP' || type == 'YAOTP';
+    switch (type) {
+        case 'TOTP':
+        case 'YAOTP':
+            return true;
+        default:
+            return false;
+    }
 }
 
 
 function OTP2variant(otp)
 {
-    if (otp.type == 'TOTP')
-        return new GLib.Variant('a{sv}', {
-            type      : GLib.Variant.new_string(otp.type),
-            issuer    : GLib.Variant.new_string(otp.issuer),
-            name      : GLib.Variant.new_string(otp.name),
-            digits    : GLib.Variant.new_uint32(otp.digits),
-            period    : GLib.Variant.new_uint32(otp.period),
-            algorithm : GLib.Variant.new_string(otp.algorithm),
-        });
-    if (otp.type == 'HOTP')
-        return new GLib.Variant('a{sv}', {
-            type      : GLib.Variant.new_string(otp.type),
-            issuer    : GLib.Variant.new_string(otp.issuer),
-            name      : GLib.Variant.new_string(otp.name),
-            digits    : GLib.Variant.new_uint32(otp.digits),
-            counter   : GLib.Variant.new_uint32(otp.counter),
-            algorithm : GLib.Variant.new_string(otp.algorithm),
-        });
-    if (otp.type == 'YAOTP')
-        return new GLib.Variant('a{sv}', {
-            type      : GLib.Variant.new_string(otp.type),
-            issuer    : GLib.Variant.new_string(otp.issuer),
-            name      : GLib.Variant.new_string(otp.name),
-            digits    : GLib.Variant.new_uint32(otp.digits),
-            period    : GLib.Variant.new_uint32(otp.period),
-            pin       : GLib.Variant.new_string(otp.pin || ''),
-            scheme    : GLib.Variant.new_string(otp.scheme || 'auto'),
-            algorithm : GLib.Variant.new_string(otp.algorithm),
-        });
-    throw new Error(`BUG: otp.type is ${otp.type}`);
+    switch (otp.type) {
+        case 'TOTP':
+            return new GLib.Variant('a{sv}', {
+                type      : GLib.Variant.new_string(otp.type),
+                issuer    : GLib.Variant.new_string(otp.issuer),
+                name      : GLib.Variant.new_string(otp.name),
+                digits    : GLib.Variant.new_uint32(otp.digits),
+                period    : GLib.Variant.new_uint32(otp.period),
+                algorithm : GLib.Variant.new_string(otp.algorithm),
+            });
+        case 'HOTP':
+            return new GLib.Variant('a{sv}', {
+                type      : GLib.Variant.new_string(otp.type),
+                issuer    : GLib.Variant.new_string(otp.issuer),
+                name      : GLib.Variant.new_string(otp.name),
+                digits    : GLib.Variant.new_uint32(otp.digits),
+                counter   : GLib.Variant.new_uint32(otp.counter),
+                algorithm : GLib.Variant.new_string(otp.algorithm),
+            });
+        case 'YAOTP':
+            return new GLib.Variant('a{sv}', {
+                type      : GLib.Variant.new_string(otp.type),
+                issuer    : GLib.Variant.new_string(otp.issuer),
+                name      : GLib.Variant.new_string(otp.name),
+                digits    : GLib.Variant.new_uint32(otp.digits),
+                period    : GLib.Variant.new_uint32(otp.period),
+                pin       : GLib.Variant.new_string(otp.pin || ''),
+                scheme    : GLib.Variant.new_string(otp.scheme || 'auto'),
+                algorithm : GLib.Variant.new_string(otp.algorithm),
+            });
+        default:
+            throw new Error(`BUG: otp.type is ${otp.type}`);
+    }
 }
 
 
@@ -181,7 +195,7 @@ function variant2OTP(args)
 
 function uri2OTP(uri)
 {
-    return otp_from_uri(uri);
+    return Importers.otp_from_uri(uri);
 }
 
 
@@ -518,41 +532,45 @@ class SecretDialog extends Gtk.Dialog {
             secret = Base32.encode(GLib.base64_decode(secret));
 
         const type = this.#ui.type_drop.selected_item.string;
-        if (type == 'TOTP')
-            return new TOTP({
-                issuer: this.#ui.issuer.text,
-                name: this.#ui.name.text,
-                secret: secret,
-                digits: parseInt(this.#ui.digits.selected_item.string),
-                period: parseInt(this.#ui.period.selected_item.string),
-                algorithm: this.#ui.algorithm.selected_item.string
-            });
-        if (type == 'HOTP')
-            return new HOTP({
-                issuer: this.#ui.issuer.text,
-                name: this.#ui.name.text,
-                secret: secret,
-                digits: parseInt(this.#ui.digits.selected_item.string),
-                counter: this.#ui.counter.value,
-                algorithm: this.#ui.algorithm.selected_item.string
-            });
-        if (type == 'YAOTP') {
-            const scheme = SecretDialog.scheme_list[this.#ui.scheme.selected] || 'auto';
-            const otp = new YaOTP({
-                issuer: this.#ui.issuer.text,
-                name: this.#ui.name.text,
-                secret: secret,
-                pin: this.#ui.pin.text,
-                digits: parseInt(this.#ui.digits.selected_item.string),
-                period: parseInt(this.#ui.period.selected_item.string),
-                scheme: scheme,
-                algorithm: this.#ui.algorithm.selected_item.string
-            });
-            // Fail loudly here rather than when a code is needed later.
-            otp.check_pin();
-            return otp;
+
+        switch (type) {
+            case 'TOTP':
+                return new TOTP({
+                    issuer: this.#ui.issuer.text,
+                    name: this.#ui.name.text,
+                    secret: secret,
+                    digits: parseInt(this.#ui.digits.selected_item.string),
+                    period: parseInt(this.#ui.period.selected_item.string),
+                    algorithm: this.#ui.algorithm.selected_item.string
+                });
+            case 'HOTP':
+                return new HOTP({
+                    issuer: this.#ui.issuer.text,
+                    name: this.#ui.name.text,
+                    secret: secret,
+                    digits: parseInt(this.#ui.digits.selected_item.string),
+                    counter: this.#ui.counter.value,
+                    algorithm: this.#ui.algorithm.selected_item.string
+                });
+            case 'YAOTP': {
+                const scheme = SecretDialog.scheme_list[this.#ui.scheme.selected] || 'auto';
+                const otp = new YaOTP({
+                    issuer: this.#ui.issuer.text,
+                    name: this.#ui.name.text,
+                    secret: secret,
+                    pin: this.#ui.pin.text,
+                    digits: parseInt(this.#ui.digits.selected_item.string),
+                    period: parseInt(this.#ui.period.selected_item.string),
+                    scheme: scheme,
+                    algorithm: this.#ui.algorithm.selected_item.string
+                });
+                // Fail loudly here rather than when a code is needed later.
+                otp.check_pin();
+                return otp;
+            }
+            default:
+                throw new Error(`BUG: type is ${type}`);
         }
-        throw new Error(`BUG: type is ${type}`);
     }
 
 
@@ -994,10 +1012,12 @@ class ImportFileButton extends Gtk.Button {
     }
 
 
-    #insert;
+    #insert_uris_callback;
+    #parent;
 
 
-    constructor(insert_uris)
+    constructor({insert_uris_callback,
+                 parent})
     {
         super({
             icon_name: 'document-open-symbolic',
@@ -1005,25 +1025,33 @@ class ImportFileButton extends Gtk.Button {
             valign: Gtk.Align.CENTER
         });
 
-        this.#insert = insert_uris;
+        this.#insert_uris_callback = insert_uris_callback;
+        this.#parent = parent;
     }
 
 
     async on_clicked()
     {
         try {
-            const dialog = new Gtk.FileDialog({
-                title: _('Open a Yandex ID export file')
-            });
-
             const filter = new Gtk.FileFilter({ name: _('JSON or text') });
             filter.add_suffix('json');
             filter.add_suffix('txt');
             const filters = new Gio.ListStore({ item_type: Gtk.FileFilter.$gtype });
             filters.append(filter);
-            dialog.filters = filters;
 
-            const file = await dialog.open(this.get_root(), null);
+            const dialog = new FileDialog({
+                title: _('Open a Yandex ID export file'),
+                filters: filters,
+                modal: true
+            });
+
+            let file;
+            try {
+                file = await dialog.open(this.#parent, null);
+            }
+            catch {
+                return;
+            }
             if (!file)
                 return;
 
@@ -1032,16 +1060,14 @@ class ImportFileButton extends Gtk.Button {
                 throw new Error(_('Failed to read the file.'));
 
             const text = new TextDecoder().decode(contents);
-            const uris = extract_uris(text);
+            const uris = Importers.extract_uris(text);
             if (!uris.length)
                 throw new Error(_('No OTP entries found in the file.'));
 
-            this.#insert(uris);
+            this.#insert_uris_callback(uris);
         }
         catch (e) {
-            if (e instanceof GLib.Error && e.matches(Gtk.DialogError, Gtk.DialogError.DISMISSED))
-                return;     // the user closed the file chooser
-            reportError(this.get_root(), e);
+            reportError(this.#parent, e);
         }
     }
 
@@ -1092,7 +1118,10 @@ class ImportURIsDialog extends Gtk.Dialog {
         });
         hbox.append(heading);
 
-        hbox.append(new ImportFileButton(uris => this.insertURIs(uris)));
+        hbox.append(new ImportFileButton({
+            insert_uris_callback: uris => this.insertURIs(uris),
+            parent: this
+        }));
         hbox.append(new PasteButton(settings));
         hbox.append(new ScanQRButton(settings));
 
@@ -1404,7 +1433,7 @@ class SecretsGroup extends Adw.PreferencesGroup {
                 return; // canceled or empty text
 
             const n = this.#rows.length;
-            const uris = extract_uris(text);
+            const uris = Importers.extract_uris(text);
 
             let successes = 0;
             let skipped = 0;
@@ -1416,7 +1445,7 @@ class SecretsGroup extends Adw.PreferencesGroup {
                     // The old Yandex scheme needs a PIN that the export never
                     // contains: ask for it now, so the entry works right away.
                     if (otp.type == 'YAOTP' && otp.needs_pin()) {
-                        const pin = await ask_pin(this.root, otp);
+                        const pin = await Pins.ask_pin(this.root, otp);
                         if (pin === null) {
                             ++skipped;
                             problems.push(_('No PIN given:') + ` ${otp.issuer}: ${otp.name}`);
