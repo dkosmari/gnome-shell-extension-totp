@@ -1896,6 +1896,22 @@ class OptionsGroup extends Adw.PreferencesGroup {
                       Gio.SettingsBindFlags.DEFAULT);
 
         this.add(menu_max_height);
+        const copy_notification = new Adw.ActionRow({
+            title: _('Copy notification'),
+            subtitle: _('Show a notification when an OTP code is copied to the clipboard.'),
+            tooltip_text: _('The notification includes the copied code. Disable this if the notifications could expose the code, for example when sharing the screen.'),
+        });
+        const copy_notification_switch = new Gtk.Switch({
+            active: true,
+            valign: Gtk.Align.CENTER,
+        });
+        settings.bind('show-copy-notification',
+                      copy_notification_switch, 'active',
+                      Gio.SettingsBindFlags.DEFAULT);
+        copy_notification.add_suffix(copy_notification_switch);
+        copy_notification.activatable_widget = copy_notification_switch;
+
+        this.add(copy_notification);
     }
 
 
