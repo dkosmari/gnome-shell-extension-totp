@@ -367,29 +367,51 @@ class YaOTP extends OTP.OTP {
      * The PIN travels inside the encrypted secret value, never in item
      * attributes: attributes can be listed without unlocking the collection, and
      * the PIN is part of the key material.
+     * NOTE: serialize as JSON to avoid breaking the keyring.
      */
     secret_value()
     {
-        const value = this.secret;
+        const secret = this.secret;
         this.wipe_secret();
-        if (this.pin)
-            return `pin=${this.pin}\n${value}`;
-        return value;
+        const value = {
+            secret: String(secret)
+        };
+        const has_pin = this.pin !== null && this.pin !== undefined && String(this.pin).length > 0;
+        if (has_pin)
+            value.pin = String(this.pin);
+        return JSON.stringify(value);
     }
 
 
     set_secret_value(value)
     {
-        const text = `${value || ''}`;
-        const newline = text.indexOf('\n');
-        if (newline > 0 && text.startsWith('pin=')) {
-            this.pin = text.substring(4, newline);
-            this.secret = text.substring(newline + 1);
+        try {
+            const parsed = JSON.parse(value);
+            if (!parsed || typeof parsed !== "object" || typeof parsed.secret !== "string")
+                throw new Error(_("Invalid secret payload format!"));
+
+            const has_pin = typeof parsed.pin === "string" && parsed.pin.length > 0;
+            if (has_pin)
+                this.pin = parsed.pin;
+            else
+                this.pin = null;
+            this.secret = parsed.secret;
         }
-        else {
-            // Entries written by an older version kept the PIN in an attribute,
-            // which the constructor has already picked up.
-            this.secret = text;
+        catch (e) {
+            // If the JSON parsing failed, we're probably reading a legacy field.
+            if (e instanceof SyntaxError) {
+                const text = `${value || ''}`;
+                const newline = text.indexOf('\n');
+                if (newline > 0 && text.startsWith('pin=')) {
+                    this.pin = text.substring(4, newline);
+                    this.secret = text.substring(newline + 1);
+                } else {
+                    // Entries written by an older version kept the PIN in an attribute,
+                    // which the constructor has already picked up.
+                    this.secret = text;
+                }
+            } else
+                throw e;
         }
     }
 

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-14 22:22-0300\n"
+"POT-Creation-Date: 2026-12-15 18:09-0300\n"
 "PO-Revision-Date: 2025-12-25 09:30-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
@@ -558,7 +558,11 @@ msgstr "Der URI-Host sollte \"hotp\" lauten."
 msgid "URI is missing the secret."
 msgstr ""
 
-#: yaotp.js:417 yaotp.js:466
+#: yaotp.js:391
+msgid "Invalid secret payload format!"
+msgstr ""
+
+#: yaotp.js:439 yaotp.js:488
 msgid "expected"
 msgstr ""
 
