@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-15 21:26-0300\n"
+"POT-Creation-Date: 2026-12-15 21:42-0300\n"
 "PO-Revision-Date: 2025-12-25 09:42-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
@@ -232,11 +232,11 @@ msgstr ""
 msgid "_Import"
 msgstr "_Importálás"
 
-#: prefs.js:1224 indicator.js:85
+#: prefs.js:1224 indicator.js:118
 msgid "Unlock OTP secrets..."
 msgstr "OTP-titkok feloldása…"
 
-#: prefs.js:1227 indicator.js:81
+#: prefs.js:1227 indicator.js:114
 msgid "Lock OTP secrets"
 msgstr "OTP-titkok zárolása"
 
@@ -403,35 +403,35 @@ msgstr "Érvénytelen base32 karakter a következő pozícióban:"
 msgid "Invalid padding."
 msgstr "Érvénytelen kitöltés."
 
-#: indicator.js:90
+#: indicator.js:123
 msgid "Settings..."
 msgstr "Beállítások…"
 
-#: indicator.js:94
+#: indicator.js:127
 msgid "OTP Secrets"
 msgstr "OTP-titkok"
 
-#: indicator.js:148
+#: indicator.js:185
 msgid "Failed to lock OTP secrets."
 msgstr "Nem sikerült zárolni az OTP-titkokat."
 
-#: indicator.js:152
+#: indicator.js:189
 msgid "Error locking OTP secrets."
 msgstr "Hiba az OTP-titkok zárolásakor."
 
-#: indicator.js:164
+#: indicator.js:201
 msgid "Failed to unlock OTP secrets."
 msgstr "Nem sikerült feloldani az OTP-titkokat."
 
-#: indicator.js:168
+#: indicator.js:205
 msgid "Error unlocking OTP secrets."
 msgstr "Hiba az OTP-titkok feloldásakor."
 
-#: indicator.js:204
+#: indicator.js:241
 msgid "Error retrieving OTP items."
 msgstr "Hiba az OTP-elemek lekérdezésekor."
 
-#: indicator.js:227
+#: indicator.js:264
 msgid "Error copying the OTP authentication code."
 msgstr "Hiba az OTP hitelesítési kód másolásakor."
 
