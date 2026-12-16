@@ -118,8 +118,8 @@ class PinDialog extends Gtk.Dialog {
  */
 async function ask_pin(parent, otp, make_dialog = (args) => new PinDialog(args))
 {
-    const detail = _('The code for') + ` "${otp.issuer}: ${otp.name}" `
-                 + _('is computed from a PIN that Yandex does not export.');
+    const label = `${otp.issuer}: ${otp.name}`;
+    const detail = _('The code for "%s" is computed from a PIN that Yandex does not export.').format(label);
     let error = '';
 
     for (;;) {

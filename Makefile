@@ -37,6 +37,7 @@ EXTRA_SOURCES := \
 GRESOURCE_XML := icons.gresource.xml
 GRESOURCE_FILE := $(GRESOURCE_XML:.xml=)
 GSCHEMA_XML_FILE := schemas/$(SETTINGS_SCHEMA).gschema.xml
+USER_SCHEMA_DIR := $(HOME)/.local/share/glib-2.0/schemas
 
 EXTRA_DIST := \
 	$(GRESOURCE_FILE) \
@@ -48,7 +49,7 @@ EXTRA_DIST := \
 	yaotp.md
 
 
-.PHONY: all clean install update-po
+.PHONY: all clean install update-po install-gschema uninstall-gschema
 
 
 all: $(ZIP_FILE)
@@ -97,3 +98,14 @@ update-po: $(PO_FILES)
 	msgmerge --update $@ $^
 	touch $@
 
+
+
+install-gschema:
+	install -D -m 0644 "$(GSCHEMA_XML_FILE)" "$(USER_SCHEMA_DIR)/$(notdir $(GSCHEMA_XML_FILE))"
+	glib-compile-schemas "$(USER_SCHEMA_DIR)"
+
+uninstall-gschema:
+	$(RM) "$(USER_SCHEMA_DIR)/$(notdir $(GSCHEMA_XML_FILE))"
+	@if [ -d "$(USER_SCHEMA_DIR)" ]; then \
+		glib-compile-schemas "$(USER_SCHEMA_DIR)" || true; \
+	fi

@@ -296,7 +296,7 @@ class YaOTP extends OTP.OTP {
 
         const parsed = parse_yaotp_uri(uri);
         if (parsed.host.toLowerCase() != 'yaotp')
-            throw new Error(_('URI host should be "yaotp"'));
+            throw new Error(_('URI host should be "yaotp".'));
 
         const params = parsed.params;
 
@@ -436,7 +436,9 @@ class YaOTP extends OTP.OTP {
             throw new Error(_('Invalid PIN length.') + ` (${min}..${max})`);
 
         if (this.pin_length && this.pin.length != this.pin_length)
-            throw new Error(_('Invalid PIN length.') + ` (${_('expected')} ${this.pin_length})`);
+            throw new Error(
+                _('Invalid PIN length: expected %d digits.').format(this.pin_length)
+            );
     }
 
 
@@ -485,7 +487,9 @@ class YaOTP extends OTP.OTP {
         this.wipe_secret();
 
         if (info.pin_length && info.pin_length != this.pin.length)
-            throw new Error(_('Invalid PIN length.') + ` (${_('expected')} ${info.pin_length})`);
+            throw new Error(
+                _('Invalid PIN length: expected %d digits.').format(this.pin_length)
+            );
 
         const pin_bytes = new TextEncoder().encode(this.pin);
 
@@ -621,6 +625,6 @@ function normalize_scheme(value)
         case '':
             return SCHEME_AUTO;
         default:
-            throw new Error(_('Unknown scheme:') + ` ${value}`);
+            throw new Error(_('Unknown scheme: "%s"').format(value));
     }
 }
