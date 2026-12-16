@@ -5,10 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: TOTP\n"
-"Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
-"totp\n"
-"POT-Creation-Date: 2026-12-15 23:02-0300\n"
-"PO-Revision-Date: 2026-12-16 11:29-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-totp\n"
+"POT-Creation-Date: 2026-12-16 12:40-0300\n"
+"PO-Revision-Date: 2026-12-16 12:48-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -52,8 +51,7 @@ msgid "Issuer"
 msgstr "Verstrekt door"
 
 #: prefs.js:398
-msgid ""
-"The name of the organization (Google, Facebook, etc) that issued the OTP."
+msgid "The name of the organization (Google, Facebook, etc) that issued the OTP."
 msgstr ""
 "De naam van de organisatie (Google, Facebook, etc.) die het otp verstrekt "
 "heeft."
@@ -93,8 +91,7 @@ msgstr "Yandex-schema"
 
 #: prefs.js:435
 msgid "Choose what the Yandex app shows: letters (with a PIN) or digits."
-msgstr ""
-"Kies wat de Yandex-app laat zien: letters (met een pincode) of cijfers."
+msgstr "Kies wat de Yandex-app laat zien: letters (met een pincode) of cijfers."
 
 #: prefs.js:438
 msgid "Automatic"
@@ -133,8 +130,8 @@ msgid ""
 "This counter must be synchronized with the server, and it increments every "
 "time a code is generated."
 msgstr ""
-"Deze teller moet gesynchroniseerd worden met de server en wordt verhoogd "
-"elke keer dat er een code wordt gegenereerd."
+"Deze teller moet gesynchroniseerd worden met de server en wordt verhoogd elke "
+"keer dat er een code wordt gegenereerd."
 
 #: prefs.js:486
 msgid "Algorithm"
@@ -205,8 +202,7 @@ msgstr "_Verwijderen"
 
 #: prefs.js:1024
 msgid "Open a Yandex ID export file (\"Export to file\" in the app)."
-msgstr ""
-"Open een Yandex ID-exportbestand ('Exporteren naar bestand' in de app)."
+msgstr "Open een Yandex ID-exportbestand ('Exporteren naar bestand' in de app)."
 
 #: prefs.js:1036
 msgid "JSON or text"
@@ -230,21 +226,21 @@ msgstr "'otpauth://'-URI's importeren"
 
 #: prefs.js:1116
 msgid ""
-"Paste the contents of a Yandex ID export file, or all \"otpauth://\" URIs, "
-"one per line."
+"Paste the contents of a Yandex ID export file, or all \"otpauth://\" URIs, one "
+"per line."
 msgstr ""
-"Plak de inhoud van een Yandex ID-exportbestand, of alle \"otpauth://\"-"
-"URI's, één per regel."
+"Plak de inhoud van een Yandex ID-exportbestand, of alle \"otpauth://\"-URI's, "
+"één per regel."
 
 #: prefs.js:1145
 msgid "_Import"
 msgstr "_Importeren"
 
-#: prefs.js:1224 indicator.js:118
+#: prefs.js:1224 indicator.js:120
 msgid "Unlock OTP secrets..."
 msgstr "Otp-geheimen ontgrendelen..."
 
-#: prefs.js:1227 indicator.js:114
+#: prefs.js:1227 indicator.js:116
 msgid "Lock OTP secrets"
 msgstr "Otp-geheimen vergrendelen"
 
@@ -365,8 +361,8 @@ msgstr "QR-lezer"
 
 #: prefs.js:1846
 msgid ""
-"This command must read an image from the standard input, and print the "
-"decoded URI to the standard output."
+"This command must read an image from the standard input, and print the decoded "
+"URI to the standard output."
 msgstr ""
 "Deze opdracht moet een afbeelding uit de standaardinvoer lezen en de "
 "gedecodeerde URI naar de standaarduitvoer afdrukken."
@@ -377,8 +373,8 @@ msgstr "QR-scanner"
 
 #: prefs.js:1854
 msgid ""
-"This command must capture an image from a camera, and print the decoded URI "
-"to the standard output."
+"This command must capture an image from a camera, and print the decoded URI to "
+"the standard output."
 msgstr ""
 "Met deze opdracht moet een afbeelding van een camera worden vastgelegd en de "
 "gedecodeerde URI naar de standaarduitvoer worden afgedrukt."
@@ -394,9 +390,8 @@ msgstr ""
 
 #: prefs.js:1861
 msgid ""
-"When exporting sensitive data (\"otpauth://\" URIs) they will be cleared "
-"from the clipboard after this time has passed. Authentication codes are not "
-"cleared."
+"When exporting sensitive data (\"otpauth://\" URIs) they will be cleared from "
+"the clipboard after this time has passed. Authentication codes are not cleared."
 msgstr ""
 "Bij het exporteren van gevoelige gegevens (\"otpauth://\" URI's) worden deze "
 "na het verstrijken van deze tijd van het klembord verwijderd. "
@@ -433,35 +428,35 @@ msgstr "Ongeldig base32-teken op positie:"
 msgid "Invalid padding."
 msgstr "Ongeldige opvulling."
 
-#: indicator.js:123
+#: indicator.js:125
 msgid "Settings..."
 msgstr "Instellingen..."
 
-#: indicator.js:127
+#: indicator.js:129
 msgid "OTP Secrets"
 msgstr "Otp-geheimen"
 
-#: indicator.js:186
+#: indicator.js:188
 msgid "Failed to lock OTP secrets."
 msgstr "De otp-geheimen kunnen niet worden vergrendeld."
 
-#: indicator.js:190
+#: indicator.js:192
 msgid "Error locking OTP secrets."
 msgstr "De otp-geheimen kunnen niet worden vergrendeld."
 
-#: indicator.js:202
+#: indicator.js:204
 msgid "Failed to unlock OTP secrets."
 msgstr "De otp-geheimen kunnen niet worden ontgrendeld."
 
-#: indicator.js:206
+#: indicator.js:208
 msgid "Error unlocking OTP secrets."
 msgstr "De otp-geheimen kunnen niet worden ontgrendeld."
 
-#: indicator.js:242
+#: indicator.js:244
 msgid "Error retrieving OTP items."
 msgstr "De otp-items kunnen niet worden opgehaald."
 
-#: indicator.js:265
+#: indicator.js:267
 msgid "Error copying the OTP authentication code."
 msgstr "De otp-verificatiecode kan niet worden gekopieerd."
 
@@ -613,6 +608,3 @@ msgstr "Ongeldige lengte van pincode: %d cijfers verwacht."
 #, javascript-format
 msgid "Unknown scheme: \"%s\""
 msgstr "Onbekend schema: \"%s\""
-
-#~ msgid "Paste all \"otpauth://\" URIs you want to import, one per line."
-#~ msgstr "Plak alle te importeren ‘otpauth://’-uri's, een per regel."

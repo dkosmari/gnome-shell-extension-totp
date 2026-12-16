@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-15 23:02-0300\n"
-"PO-Revision-Date: 2026-12-16 11:41-0300\n"
+"POT-Creation-Date: 2026-12-16 12:40-0300\n"
+"PO-Revision-Date: 2026-12-16 12:48-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
 "Language: ru_RU\n"
@@ -239,11 +239,11 @@ msgstr ""
 msgid "_Import"
 msgstr "_Импортировать"
 
-#: prefs.js:1224 indicator.js:118
+#: prefs.js:1224 indicator.js:120
 msgid "Unlock OTP secrets..."
 msgstr "Разблокировать пароли OTP..."
 
-#: prefs.js:1227 indicator.js:114
+#: prefs.js:1227 indicator.js:116
 msgid "Lock OTP secrets"
 msgstr "Заблокировать пароли OTP"
 
@@ -431,35 +431,35 @@ msgstr "Недопустимый символ base32 в позиции:"
 msgid "Invalid padding."
 msgstr "Недопустимое заполнение."
 
-#: indicator.js:123
+#: indicator.js:125
 msgid "Settings..."
 msgstr "Настройки..."
 
-#: indicator.js:127
+#: indicator.js:129
 msgid "OTP Secrets"
 msgstr "OTP пароли"
 
-#: indicator.js:186
+#: indicator.js:188
 msgid "Failed to lock OTP secrets."
 msgstr "Не удалось заблокировать OTP-пароли."
 
-#: indicator.js:190
+#: indicator.js:192
 msgid "Error locking OTP secrets."
 msgstr "Ошибка блокировки паролей OTP."
 
-#: indicator.js:202
+#: indicator.js:204
 msgid "Failed to unlock OTP secrets."
 msgstr "Не удалось разблокировать OTP-пароли."
 
-#: indicator.js:206
+#: indicator.js:208
 msgid "Error unlocking OTP secrets."
 msgstr "Ошибка разблокировки OTP-паролей."
 
-#: indicator.js:242
+#: indicator.js:244
 msgid "Error retrieving OTP items."
 msgstr "Ошибка при извлечении элементов OTP."
 
-#: indicator.js:265
+#: indicator.js:267
 msgid "Error copying the OTP authentication code."
 msgstr "Ошибка при копировании кода аутентификации OTP."
 
@@ -611,8 +611,3 @@ msgstr "Недопустимая длина PIN-кода: ожидается %d 
 #, javascript-format
 msgid "Unknown scheme: \"%s\""
 msgstr "Неизвестная схема: «%s»"
-
-#~ msgid "Paste all \"otpauth://\" URIs you want to import, one per line."
-#~ msgstr ""
-#~ "Вставьте все URI \"otpauth://\", которые вы хотите импортировать, по "
-#~ "одному на строку."

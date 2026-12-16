@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-15 23:02-0300\n"
+"POT-Creation-Date: 2026-12-16 12:40-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -224,11 +224,11 @@ msgstr ""
 msgid "_Import"
 msgstr ""
 
-#: prefs.js:1224 indicator.js:118
+#: prefs.js:1224 indicator.js:120
 msgid "Unlock OTP secrets..."
 msgstr ""
 
-#: prefs.js:1227 indicator.js:114
+#: prefs.js:1227 indicator.js:116
 msgid "Lock OTP secrets"
 msgstr ""
 
@@ -402,35 +402,35 @@ msgstr ""
 msgid "Invalid padding."
 msgstr ""
 
-#: indicator.js:123
+#: indicator.js:125
 msgid "Settings..."
 msgstr ""
 
-#: indicator.js:127
+#: indicator.js:129
 msgid "OTP Secrets"
 msgstr ""
 
-#: indicator.js:186
+#: indicator.js:188
 msgid "Failed to lock OTP secrets."
 msgstr ""
 
-#: indicator.js:190
+#: indicator.js:192
 msgid "Error locking OTP secrets."
 msgstr ""
 
-#: indicator.js:202
+#: indicator.js:204
 msgid "Failed to unlock OTP secrets."
 msgstr ""
 
-#: indicator.js:206
+#: indicator.js:208
 msgid "Error unlocking OTP secrets."
 msgstr ""
 
-#: indicator.js:242
+#: indicator.js:244
 msgid "Error retrieving OTP items."
 msgstr ""
 
-#: indicator.js:265
+#: indicator.js:267
 msgid "Error copying the OTP authentication code."
 msgstr ""
 

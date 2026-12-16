@@ -7,8 +7,8 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-15 23:02-0300\n"
-"PO-Revision-Date: 2026-12-16 11:03-0300\n"
+"POT-Creation-Date: 2026-12-16 12:40-0300\n"
+"PO-Revision-Date: 2026-12-16 12:47-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -239,11 +239,11 @@ msgstr ""
 msgid "_Import"
 msgstr "_Importer"
 
-#: prefs.js:1224 indicator.js:118
+#: prefs.js:1224 indicator.js:120
 msgid "Unlock OTP secrets..."
 msgstr "Déverrouillez les secrets d'OTP..."
 
-#: prefs.js:1227 indicator.js:114
+#: prefs.js:1227 indicator.js:116
 msgid "Lock OTP secrets"
 msgstr "Verrouiller les secrets OTP"
 
@@ -434,35 +434,35 @@ msgstr "Caractère base32 invalide à la position :"
 msgid "Invalid padding."
 msgstr "Remplissage invalide."
 
-#: indicator.js:123
+#: indicator.js:125
 msgid "Settings..."
 msgstr "Paramètres..."
 
-#: indicator.js:127
+#: indicator.js:129
 msgid "OTP Secrets"
 msgstr "Secrets du OTP"
 
-#: indicator.js:186
+#: indicator.js:188
 msgid "Failed to lock OTP secrets."
 msgstr "Échec du verrouillage des secrets OTP."
 
-#: indicator.js:190
+#: indicator.js:192
 msgid "Error locking OTP secrets."
 msgstr "Erreur de verrouillage des secrets OTP."
 
-#: indicator.js:202
+#: indicator.js:204
 msgid "Failed to unlock OTP secrets."
 msgstr "Échec du déverrouillage des secrets OTP."
 
-#: indicator.js:206
+#: indicator.js:208
 msgid "Error unlocking OTP secrets."
 msgstr "Erreur de déverrouillage des secrets OTP."
 
-#: indicator.js:242
+#: indicator.js:244
 msgid "Error retrieving OTP items."
 msgstr "Erreur lors de la récupération des éléments OTP."
 
-#: indicator.js:265
+#: indicator.js:267
 msgid "Error copying the OTP authentication code."
 msgstr "Erreur lors de la copie du code d'authentification OTP."
 
@@ -615,8 +615,3 @@ msgstr "Longueur du code PIN non valide : %d chiffres attendus."
 #, javascript-format
 msgid "Unknown scheme: \"%s\""
 msgstr "Schéma inconnu : \"%s\""
-
-#~ msgid "Paste all \"otpauth://\" URIs you want to import, one per line."
-#~ msgstr ""
-#~ "Collez tous les URI \"otpauth://\" que vous souhaitez importer, un par "
-#~ "ligne."

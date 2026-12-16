@@ -55,17 +55,19 @@ function makeLabel({issuer, name})
 // instead of letting the menu grow past the bottom edge.
 class ScrollableMenuSection extends PopupMenu.PopupMenuSection {
 
+    #scroll;
+
     constructor()
     {
         super();
 
-        let scroll = new St.ScrollView({
+        this.#scroll = new St.ScrollView({
             hscrollbar_policy: St.PolicyType.NEVER,
             vscrollbar_policy: St.PolicyType.NEVER,
         });
-        scroll.add_child(this.box);
-        scroll._delegate = this;
-        this.actor = scroll;
+        this.#scroll.add_child(this.box);
+        this.#scroll._delegate = this;
+        this.actor = this.#scroll;
     }
 
     // Must be called when the menu opens: cap the height to a fraction of the
@@ -75,9 +77,9 @@ class ScrollableMenuSection extends PopupMenu.PopupMenuSection {
         let area = Main.layoutManager.getWorkAreaForMonitor(Main.layoutManager.primaryIndex);
         let max_height = Math.round(area.height * percent / 100);
         let [, height] = this.box.get_preferred_height(-1);
-        this.actor.vscrollbar_policy =
+        this.#scroll.vscrollbar_policy =
             height > max_height ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
-        this.actor.style = `max-height: ${max_height}px`;
+        this.#scroll.style = `max-height: ${max_height}px`;
     }
 
 }
@@ -165,8 +167,8 @@ class Indicator extends PanelMenu.Button {
                     this.clearOTPItems();
                 else
                     await this.refreshOTPItems();
-                this.#otp_section.updateMaxHeight(
-                    this.#ext.getSettings().get_uint('menu-max-height'));
+		const settings = this.#ext.getSettings();
+                this.#otp_section.updateMaxHeight(settings.get_uint('menu-max-height'));
             } else
                 this.clearOTPItems();
         }
