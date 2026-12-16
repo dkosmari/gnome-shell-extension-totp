@@ -39,8 +39,7 @@
       <range min="10" max="100"/>
       <summary>Maximum height of the OTP secrets menu, as a percentage of the screen height.</summary>
       <description>
-        When the list of OTP secrets would exceed this height, it becomes scrollable
-        instead of letting the menu grow past the bottom of the screen.
+        Use this to customize how much vertical space the list of OTP secrets can occupy on screen.
       </description>
     </key>
   </schema>

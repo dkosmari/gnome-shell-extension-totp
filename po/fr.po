@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2026-12-15 21:42-0300\n"
+"POT-Creation-Date: 2026-12-15 21:58-0300\n"
 "PO-Revision-Date: 2025-12-25 09:37-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
@@ -394,6 +394,21 @@ msgstr ""
 "seront effacées du presse-papiers une fois ce délai écoulé. Les codes "
 "d'authentification ne sont pas effacés."
 
+#: prefs.js:1879
+msgid "Menu maximum height"
+msgstr ""
+
+#: prefs.js:1880
+msgid ""
+"Maximum height of the OTP secrets menu, as a percentage of the screen height."
+msgstr ""
+
+#: prefs.js:1881
+msgid ""
+"Use this to customize how much vertical space the list of OTP secrets can "
+"occupy on screen."
+msgstr ""
+
 #: base32.js:28
 msgid "Invalid base32 input; missing padding."
 msgstr "Entrée base32 invalide ; rembourrage manquant."
@@ -414,27 +429,27 @@ msgstr "Paramètres..."
 msgid "OTP Secrets"
 msgstr "Secrets du OTP"
 
-#: indicator.js:185
+#: indicator.js:186
 msgid "Failed to lock OTP secrets."
 msgstr "Échec du verrouillage des secrets OTP."
 
-#: indicator.js:189
+#: indicator.js:190
 msgid "Error locking OTP secrets."
 msgstr "Erreur de verrouillage des secrets OTP."
 
-#: indicator.js:201
+#: indicator.js:202
 msgid "Failed to unlock OTP secrets."
 msgstr "Échec du déverrouillage des secrets OTP."
 
-#: indicator.js:205
+#: indicator.js:206
 msgid "Error unlocking OTP secrets."
 msgstr "Erreur de déverrouillage des secrets OTP."
 
-#: indicator.js:241
+#: indicator.js:242
 msgid "Error retrieving OTP items."
 msgstr "Erreur lors de la récupération des éléments OTP."
 
-#: indicator.js:264
+#: indicator.js:265
 msgid "Error copying the OTP authentication code."
 msgstr "Erreur lors de la copie du code d'authentification OTP."
 
@@ -560,30 +575,13 @@ msgstr ""
 msgid "Invalid secret payload format!"
 msgstr ""
 
-#: yaotp.js:426
-msgid "Yandex OTP requires a PIN."
-msgstr ""
-
-#: yaotp.js:427
-msgid "Pick digits in the scheme setting if the app shows a numeric code."
-msgstr ""
-
-#: yaotp.js:430
-msgid "The PIN must consist of digits."
-msgstr ""
-
-#: yaotp.js:435 yaotp.js:438 yaotp.js:487
-#, fuzzy
-msgid "Invalid PIN length."
-msgstr "Algorithme invalide."
-
 #: yaotp.js:438 yaotp.js:487
 msgid "expected"
 msgstr ""
 
-#: yaotp.js:623
-msgid "Unknown scheme:"
-msgstr ""
+#, fuzzy
+#~ msgid "Invalid PIN length."
+#~ msgstr "Algorithme invalide."
 
 #~ msgid "Paste all \"otpauth://\" URIs you want to import, one per line."
 #~ msgstr ""

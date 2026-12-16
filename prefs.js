@@ -1878,7 +1878,7 @@ class OptionsGroup extends Adw.PreferencesGroup {
         const menu_max_height = new SpinRow({
             title: _('Menu maximum height'),
             subtitle: _('Maximum height of the OTP secrets menu, as a percentage of the screen height.'),
-            tooltip_text: _('When the list of OTP secrets would exceed this height, it becomes scrollable instead of letting the menu grow past the bottom of the screen.'),
+            tooltip_text: _('Use this to customize how much vertical space the list of OTP secrets can occupy on screen.'),
             adjustment: new Gtk.Adjustment({
                 value: 80,
                 lower: 10,
