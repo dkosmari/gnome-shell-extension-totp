@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: TOTP\n"
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
-"POT-Creation-Date: 2025-12-25 10:14-0300\n"
+"POT-Creation-Date: 2026-12-15 21:26-0300\n"
 "PO-Revision-Date: 2025-12-25 09:32-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
@@ -18,81 +18,112 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.5\n"
 
-#: prefs.js:58
+#: prefs.js:76
 msgid "Error"
 msgstr "Error"
 
-#: prefs.js:189
+#: prefs.js:229
 msgid "Scan QR code."
 msgstr "Escanear código QR."
 
-#: prefs.js:203
+#: prefs.js:243
 msgid "Failed to parse \"qrscan-cmd\" option."
 msgstr "No se pudo analizar la opción \"qrscan-cmd\"."
 
-#: prefs.js:236
+#: prefs.js:276
 msgid "Paste either the \"otpauth://\" URI, or the QR code image."
 msgstr "Pegue el URI \"otpauth://\" o la imagen del código QR."
 
-#: prefs.js:263
+#: prefs.js:303
 msgid "Failed to parse \"qrimage-cmd\" option."
 msgstr "No se pudo analizar la opción \"qrimage-cmd\"."
 
-#: prefs.js:347
+#: prefs.js:388
 msgid "Type"
 msgstr "Tipo"
 
-#: prefs.js:348
+#: prefs.js:389
 msgid "Select between time-based or counter-based OTP."
 msgstr "Seleccione entre OTP basado en tiempo o basado en contador."
 
-#: prefs.js:355
+#: prefs.js:396
 msgid "Issuer"
 msgstr "Emisor"
 
-#: prefs.js:357
+#: prefs.js:398
 msgid ""
 "The name of the organization (Google, Facebook, etc) that issued the OTP."
 msgstr ""
 "El nombre de la organización (Google, Facebook, etc.) que emitió la OTP."
 
-#: prefs.js:363
+#: prefs.js:404
 msgid "Name"
 msgstr "Nombre"
 
-#: prefs.js:370
+#: prefs.js:411
 msgid "Secret"
 msgstr "Secreto"
 
-#: prefs.js:372
+#: prefs.js:413
 msgid "The shared secret key."
 msgstr "La clave secreta compartida."
 
-#: prefs.js:377
+#: prefs.js:418
 msgid "How the secret key is encoded."
 msgstr "Cómo se codifica la clave secreta."
 
-#: prefs.js:384
+#: prefs.js:425 pins.js:62 pins.js:63
+msgid "PIN"
+msgstr ""
+
+#: prefs.js:427
+msgid ""
+"The PIN you use in the Yandex app. The old Yandex code is computed from the "
+"PIN and the secret, so it cannot be generated without it."
+msgstr ""
+
+#: prefs.js:434
+msgid "Yandex scheme"
+msgstr ""
+
+#: prefs.js:435
+msgid "Choose what the Yandex app shows: letters (with a PIN) or digits."
+msgstr ""
+
+#: prefs.js:438
+msgid "Auto"
+msgstr ""
+
+#: prefs.js:439
+msgid "Letters (old, with PIN)"
+msgstr ""
+
+#: prefs.js:440
+#, fuzzy
+msgid "Digits (new)"
+msgstr "Dígitos"
+
+#: prefs.js:447
 msgid "Digits"
 msgstr "Dígitos"
 
-#: prefs.js:388
+#: prefs.js:451
 msgid "How many digits in the code."
 msgstr "Cuántos dígitos tiene el código."
 
-#: prefs.js:394
+#: prefs.js:457
 msgid "Period"
 msgstr "Período"
 
-#: prefs.js:396
+#: prefs.js:459
 msgid "Time between code updates, in seconds."
 msgstr "Tiempo entre actualizaciones de código, en segundos."
 
-#: prefs.js:406
+#: prefs.js:469
 msgid "Counter"
 msgstr "Contador"
 
-#: prefs.js:407
+#: prefs.js:470
 msgid ""
 "This counter must be synchronized with the server, and it increments every "
 "time a code is generated."
@@ -100,50 +131,50 @@ msgstr ""
 "Este contador debe estar sincronizado con el servidor y se incrementa cada "
 "vez que se genera un código."
 
-#: prefs.js:423
+#: prefs.js:486
 msgid "Algorithm"
 msgstr "Algoritmo"
 
-#: prefs.js:427
+#: prefs.js:490
 msgid "The hash algorithm used to generate codes."
 msgstr "El algoritmo hash utilizado para generar códigos."
 
-#: prefs.js:433 prefs.js:965 prefs.js:1515
+#: prefs.js:496 prefs.js:1143 prefs.js:1729 myFileDialog.js:61
 msgid "_Cancel"
 msgstr "_Cancelar"
 
-#: prefs.js:435
+#: prefs.js:498 pins.js:71
 msgid "_OK"
 msgstr "_Aceptar"
 
-#: prefs.js:573
+#: prefs.js:668
 msgid "Copy code to clipboard."
 msgstr "Copie el código al portapapeles."
 
-#: prefs.js:590 prefs.js:642
+#: prefs.js:685 prefs.js:737
 msgid "Unlock"
 msgstr "Desbloquear"
 
-#: prefs.js:707 indicator.js:29
+#: prefs.js:812 indicator.js:30
 msgid "OTP code copied to clipboard."
 msgstr "Código OTP copiado al portapapeles."
 
-#: prefs.js:732
+#: prefs.js:837
 msgid "QR code"
 msgstr "Código QR"
 
-#: prefs.js:753 myAlertDialog.js:62
+#: prefs.js:858 myAlertDialog.js:62
 msgid "_Close"
 msgstr "_Cerrar"
 
-#: prefs.js:780
+#: prefs.js:885
 msgid ""
 "Move this secret up; hold down the SHIFT key to move to the top of the list."
 msgstr ""
 "Mueve este secreto hacia arriba; mantenga presionada la tecla MAYÚS para "
 "pasar al principio de la lista."
 
-#: prefs.js:781
+#: prefs.js:886
 msgid ""
 "Move this secret down; hold down the SHIFT key to move to the bottom of the "
 "list."
@@ -151,127 +182,168 @@ msgstr ""
 "Mueve este secreto hacia abajo; mantenga presionada la tecla MAYÚS para ir "
 "al final de la lista."
 
-#: prefs.js:864
+#: prefs.js:969
 msgid "_Edit..."
 msgstr "_Editar..."
 
-#: prefs.js:867
+#: prefs.js:972
 msgid "_Copy to clipboard"
 msgstr "_Copiar al portapapeles"
 
-#: prefs.js:870
+#: prefs.js:975
 msgid "Export to _QR code..."
 msgstr "Exportar a código _QR..."
 
-#: prefs.js:873
+#: prefs.js:978
 msgid "_Remove"
 msgstr "_Remover"
 
-#: prefs.js:921
+#: prefs.js:1024
+msgid "Open a Yandex ID export file (\"Export to file\" in the app)."
+msgstr ""
+
+#: prefs.js:1036
+msgid "JSON or text"
+msgstr ""
+
+#: prefs.js:1043
+msgid "Open a Yandex ID export file"
+msgstr ""
+
+#: prefs.js:1060
+#, fuzzy
+msgid "Failed to read the file."
+msgstr "No se pudo establecer la etiqueta."
+
+#: prefs.js:1065
+msgid "No OTP entries found in the file."
+msgstr ""
+
+#: prefs.js:1095
 msgid "Importing \"otpauth://\" URIs"
 msgstr "Importación de URI \"otpauth://\""
 
-#: prefs.js:942
-msgid "Paste all \"otpauth://\" URIs you want to import, one per line."
-msgstr "Pegue todos los URI \"otpauth://\" que desee importar, uno por línea."
+#: prefs.js:1116
+msgid ""
+"Paste the contents of a Yandex ID export file, or all \"otpauth://\" URIs, "
+"one per line."
+msgstr ""
 
-#: prefs.js:967
+#: prefs.js:1145
 msgid "_Import"
 msgstr "_Importar"
 
-#: prefs.js:1038 indicator.js:70
+#: prefs.js:1224 indicator.js:85
 msgid "Unlock OTP secrets..."
 msgstr "Desbloquear secretos de OTP..."
 
-#: prefs.js:1041 indicator.js:66
+#: prefs.js:1227 indicator.js:81
 msgid "Lock OTP secrets"
 msgstr "Bloquear secretos de OTP"
 
-#: prefs.js:1115
+#: prefs.js:1301
 msgid "Secrets"
 msgstr "Secreto"
 
-#: prefs.js:1116
+#: prefs.js:1302
 msgid "A list of all OTP secrets from the keyring."
 msgstr "Una lista de todos los secretos OTP del llavero."
 
-#: prefs.js:1136
+#: prefs.js:1322
 msgid "Add secret..."
 msgstr "Añadir secreto..."
 
-#: prefs.js:1145
+#: prefs.js:1331
 msgid "Refresh secrets."
 msgstr "Actualizar secretos."
 
-#: prefs.js:1155
+#: prefs.js:1341
 msgid "Import secrets..."
 msgstr "Importar secretos..."
 
-#: prefs.js:1164
+#: prefs.js:1350
 msgid "Export all secrets to the clipboard."
 msgstr "Exporta todos los secretos al portapapeles."
 
-#: prefs.js:1221
+#: prefs.js:1407
 msgid "Creating new OTP secret"
 msgstr "Creando nuevo secreto OTP"
 
-#: prefs.js:1232
+#: prefs.js:1418
 msgid "Created new secret."
 msgstr "Creó un nuevo secreto."
 
-#: prefs.js:1264
+#: prefs.js:1451
+msgid "No PIN given:"
+msgstr ""
+
+#: prefs.js:1467
 msgid "Imported secrets:"
 msgstr "Secretos importados:"
 
-#: prefs.js:1288
+#: prefs.js:1472
+msgid "Not imported:"
+msgstr ""
+
+#: prefs.js:1478
+msgid "Some entries were not imported:"
+msgstr ""
+
+#: prefs.js:1502
 msgid "Copied all OTP secrets to clipboard."
 msgstr "Copié todos los secretos de OTP al portapapeles."
 
-#: prefs.js:1428
+#: prefs.js:1642
 msgid "Editing OTP secret"
 msgstr "Edición de secreto OTP"
 
-#: prefs.js:1453
+#: prefs.js:1667
 msgid "Copied secret URI to clipboard."
 msgstr "Se copió el URI secreto al portapapeles."
 
-#: prefs.js:1474
+#: prefs.js:1688
 msgid "Failed to parse \"qrencode-cmd\" option."
 msgstr "No se pudo analizar la opción \"qrencode-cmd\"."
 
-#: prefs.js:1515
+#: prefs.js:1729
 msgid "_Delete"
 msgstr "_Eliminar"
 
-#: prefs.js:1518
+#: prefs.js:1732
 msgid "Deleting OTP secret"
 msgstr "Eliminando el secreto OTP"
 
-#: prefs.js:1519
+#: prefs.js:1733
 msgid "Deleting secret:"
 msgstr "Borrando secreto:"
 
-#: prefs.js:1530
-msgid "Failed to remove secret. Is it locked?"
+#: prefs.js:1748
+#, fuzzy
+msgid "Failed to remove secret: the OTP collection is locked."
 msgstr "No se pudo eliminar el secreto. ¿Está bloqueado?"
 
-#: prefs.js:1532
+#: prefs.js:1749
+#, fuzzy
+msgid "Failed to remove secret: it was not found in the keyring."
+msgstr "No se pudo eliminar el secreto. ¿Está bloqueado?"
+
+#: prefs.js:1752
 msgid "Deleted secret:"
 msgstr "Secreto eliminado:"
 
-#: prefs.js:1574
+#: prefs.js:1794
 msgid "Revert option back to the default value."
 msgstr "Revertir la opción al valor predeterminado."
 
-#: prefs.js:1610
+#: prefs.js:1830
 msgid "Options"
 msgstr "Opciones"
 
-#: prefs.js:1616
+#: prefs.js:1836
 msgid "QR generator"
 msgstr "Generador QR"
 
-#: prefs.js:1617
+#: prefs.js:1837
 msgid ""
 "This command must read text from standard input, and write an image to the "
 "standard output."
@@ -279,11 +351,11 @@ msgstr ""
 "Este comando debe leer texto de la entrada estándar y escribir una imagen en "
 "la salida estándar."
 
-#: prefs.js:1624
+#: prefs.js:1844
 msgid "QR reader"
 msgstr "Lector de QR"
 
-#: prefs.js:1625
+#: prefs.js:1845
 msgid ""
 "This command must read an image from the standard input, and print the "
 "decoded URI to the standard output."
@@ -291,11 +363,11 @@ msgstr ""
 "Este comando debe leer una imagen de la entrada estándar e imprimir el URI "
 "decodificado en la salida estándar."
 
-#: prefs.js:1632
+#: prefs.js:1852
 msgid "QR scanner"
 msgstr "Escáner QR"
 
-#: prefs.js:1633
+#: prefs.js:1853
 msgid ""
 "This command must capture an image from a camera, and print the decoded URI "
 "to the standard output."
@@ -303,17 +375,17 @@ msgstr ""
 "Este comando debe capturar una imagen de una cámara e imprimir el URI "
 "decodificado en la salida estándar."
 
-#: prefs.js:1638
+#: prefs.js:1858
 msgid "Clipboard clear delay"
 msgstr "Retraso en borrar portapapeles"
 
-#: prefs.js:1639
+#: prefs.js:1859
 msgid "Sensitive data is cleared from the clipboard after this many seconds."
 msgstr ""
 "Los datos confidenciales se borran del portapapeles después de tantos "
 "segundos."
 
-#: prefs.js:1640
+#: prefs.js:1860
 msgid ""
 "When exporting sensitive data (\"otpauth://\" URIs) they will be cleared "
 "from the clipboard after this time has passed. Authentication codes are not "
@@ -335,63 +407,67 @@ msgstr "Carácter base32 no válido en la posición:"
 msgid "Invalid padding."
 msgstr "Relleno no válido."
 
-#: indicator.js:75
+#: indicator.js:90
 msgid "Settings..."
 msgstr "Ajustes..."
 
-#: indicator.js:79
+#: indicator.js:94
 msgid "OTP Secrets"
 msgstr "Secretos de OTP"
 
-#: indicator.js:133
+#: indicator.js:148
 msgid "Failed to lock OTP secrets."
 msgstr "No se pudieron bloquear los secretos de OTP."
 
-#: indicator.js:137
+#: indicator.js:152
 msgid "Error locking OTP secrets."
 msgstr "Error al bloquear secretos OTP."
 
-#: indicator.js:149
+#: indicator.js:164
 msgid "Failed to unlock OTP secrets."
 msgstr "No se pudieron desbloquear los secretos de OTP."
 
-#: indicator.js:153
+#: indicator.js:168
 msgid "Error unlocking OTP secrets."
 msgstr "Error al desbloquear secretos OTP."
 
-#: indicator.js:187
+#: indicator.js:204
 msgid "Error retrieving OTP items."
 msgstr "Error al recuperar elementos OTP."
 
-#: indicator.js:210
+#: indicator.js:227
 msgid "Error copying the OTP authentication code."
 msgstr "Error al copiar el código de autenticación OTP."
 
-#: secretUtils.js:190
+#: myFileDialog.js:46
+msgid "_Open"
+msgstr ""
+
+#: secretUtils.js:241
 msgid "Failed to lookup secret."
 msgstr "No se pudo buscar el secreto."
 
-#: secretUtils.js:230
+#: secretUtils.js:288
 msgid "Failed to retrieve secret."
 msgstr "No se pudo recuperar el secreto."
 
-#: secretUtils.js:267 secretUtils.js:306 secretUtils.js:330
+#: secretUtils.js:320 secretUtils.js:365 secretUtils.js:389
 msgid "Failed to lookup item."
 msgstr "No se pudo buscar el artículo."
 
-#: secretUtils.js:274 secretUtils.js:313
+#: secretUtils.js:327 secretUtils.js:372
 msgid "Failed to set label."
 msgstr "No se pudo establecer la etiqueta."
 
-#: secretUtils.js:281
+#: secretUtils.js:339
 msgid "Failed to set attributes."
 msgstr "No se pudieron establecer los atributos."
 
-#: secretUtils.js:287
+#: secretUtils.js:346
 msgid "Failed to set secret."
 msgstr "No se pudo escribir el secreto."
 
-#: secretUtils.js:339
+#: secretUtils.js:398
 msgid "Failed to set counter."
 msgstr "No se pudo configurar el contador."
 
@@ -403,18 +479,113 @@ msgstr "El host URI debe ser \"hotp\""
 msgid "Invalid algorithm."
 msgstr "Algoritmo no válido."
 
-#: otp.js:132
+#: otp.js:132 yaotp.js:242
 msgid "Failed to parse URI."
 msgstr "No se pudo analizar el URI."
 
-#: otp.js:134
+#: otp.js:134 yaotp.js:244
 msgid "URI scheme should be \"otpauth://...\""
 msgstr "El esquema de URI debe ser \"otpauth://...\""
 
-#: otp.js:136
+#: otp.js:136 yaotp.js:246
 msgid "Unexpected port number in URI."
 msgstr "Número de puerto inesperado en URI."
 
 #: totp.js:50
 msgid "URI host should be \"totp\""
 msgstr "El host URI debe ser \"totp\""
+
+#: importers.js:304
+msgid ""
+"This is an Avanpost Authenticator binding QR: the secret is issued by the "
+"server, so it cannot be used outside that app. Ask your administrator for a "
+"\"software TOTP\" binding, which produces a standard otpauth QR code."
+msgstr ""
+
+#: importers.js:309
+msgid "The URI has an empty \"secret\" parameter."
+msgstr ""
+
+#: importers.js:312 importers.js:343
+msgid "The URI contains no secret."
+msgstr ""
+
+#: importers.js:323
+#, fuzzy
+msgid "Not an \"otpauth://\" URI."
+msgstr "Importación de URI \"otpauth://\""
+
+#: importers.js:340
+msgid "Unsupported OTP URI:"
+msgstr ""
+
+#: pins.js:39 pins.js:126
+msgid "Yandex PIN"
+msgstr ""
+
+#: pins.js:70
+msgid "_Skip"
+msgstr ""
+
+#: pins.js:120
+msgid "The code for"
+msgstr ""
+
+#: pins.js:121
+msgid "is computed from a PIN that Yandex does not export."
+msgstr ""
+
+#: yaotp.js:147
+#, fuzzy
+msgid "Invalid Yandex secret."
+msgstr "Creó un nuevo secreto."
+
+#: yaotp.js:162 yaotp.js:192
+msgid "Invalid Yandex secret: too short."
+msgstr ""
+
+#: yaotp.js:206
+msgid "Invalid Yandex secret: checksum mismatch."
+msgstr ""
+
+#: yaotp.js:298
+#, fuzzy
+msgid "URI host should be \"yaotp\""
+msgstr "El host URI debe ser \"hotp\""
+
+#: yaotp.js:319
+msgid "URI is missing the secret."
+msgstr ""
+
+#: yaotp.js:390
+msgid "Invalid secret payload format!"
+msgstr ""
+
+#: yaotp.js:426
+msgid "Yandex OTP requires a PIN."
+msgstr ""
+
+#: yaotp.js:427
+msgid "Pick digits in the scheme setting if the app shows a numeric code."
+msgstr ""
+
+#: yaotp.js:430
+msgid "The PIN must consist of digits."
+msgstr ""
+
+#: yaotp.js:435 yaotp.js:438 yaotp.js:487
+#, fuzzy
+msgid "Invalid PIN length."
+msgstr "Algoritmo no válido."
+
+#: yaotp.js:438 yaotp.js:487
+msgid "expected"
+msgstr ""
+
+#: yaotp.js:623
+msgid "Unknown scheme:"
+msgstr ""
+
+#~ msgid "Paste all \"otpauth://\" URIs you want to import, one per line."
+#~ msgstr ""
+#~ "Pegue todos los URI \"otpauth://\" que desee importar, uno por línea."
