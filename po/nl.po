@@ -8,7 +8,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/dkosmari/gnome-shell-extension-"
 "totp\n"
 "POT-Creation-Date: 2026-12-15 23:02-0300\n"
-"PO-Revision-Date: 2025-12-25 09:47-0300\n"
+"PO-Revision-Date: 2026-12-16 11:29-0300\n"
 "Last-Translator: Daniel K. O.\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -76,38 +76,41 @@ msgstr "Hoe de geheime sleutel is geëncodeerd."
 
 #: prefs.js:425 pins.js:62 pins.js:63
 msgid "PIN"
-msgstr ""
+msgstr "Pincode"
 
 #: prefs.js:427
 msgid ""
 "The PIN you use in the Yandex app. The old Yandex code is computed from the "
 "PIN and the secret, so it cannot be generated without it."
 msgstr ""
+"De pincode die je in de Yandex-app gebruikt. De oude Yandex-code wordt "
+"berekend op basis van de pincode en het geheim; zonder deze gegevens kan de "
+"code dus niet worden gegenereerd."
 
 #: prefs.js:434
 msgid "Yandex scheme"
-msgstr ""
+msgstr "Yandex-schema"
 
 #: prefs.js:435
 msgid "Choose what the Yandex app shows: letters (with a PIN) or digits."
 msgstr ""
+"Kies wat de Yandex-app laat zien: letters (met een pincode) of cijfers."
 
 #: prefs.js:438
 msgid "Automatic"
-msgstr ""
+msgstr "Automatisch"
 
 #: prefs.js:439
 msgid "Letters (old, with PIN)"
-msgstr ""
+msgstr "Letters (oud, met pincode)"
 
 #: prefs.js:440
-#, fuzzy
 msgid "Digits (new)"
-msgstr "Aantal getallen"
+msgstr "Cijfers (nieuw)"
 
 #: prefs.js:447
 msgid "Digits"
-msgstr "Aantal getallen"
+msgstr "Aantal cijfers"
 
 #: prefs.js:451
 msgid "How many digits in the code."
@@ -203,23 +206,23 @@ msgstr "_Verwijderen"
 #: prefs.js:1024
 msgid "Open a Yandex ID export file (\"Export to file\" in the app)."
 msgstr ""
+"Open een Yandex ID-exportbestand ('Exporteren naar bestand' in de app)."
 
 #: prefs.js:1036
 msgid "JSON or text"
-msgstr ""
+msgstr "JSON of tekst"
 
 #: prefs.js:1043
 msgid "Open a Yandex ID export file"
-msgstr ""
+msgstr "Open een Yandex ID-exportbestand"
 
 #: prefs.js:1060
-#, fuzzy
 msgid "Failed to read the file."
-msgstr "Het label kan niet worden ingesteld."
+msgstr "Het bestand kon niet worden gelezen."
 
 #: prefs.js:1065
 msgid "No OTP entries found in the file."
-msgstr ""
+msgstr "Geen OTP-vermeldingen gevonden in het bestand."
 
 #: prefs.js:1095
 msgid "Importing \"otpauth://\" URIs"
@@ -230,6 +233,8 @@ msgid ""
 "Paste the contents of a Yandex ID export file, or all \"otpauth://\" URIs, "
 "one per line."
 msgstr ""
+"Plak de inhoud van een Yandex ID-exportbestand, of alle \"otpauth://\"-"
+"URI's, één per regel."
 
 #: prefs.js:1145
 msgid "_Import"
@@ -278,20 +283,20 @@ msgstr "Nieuw geheim gecreëerd."
 #: prefs.js:1452
 #, javascript-format
 msgid "No PIN given for \"%s\"."
-msgstr ""
+msgstr "Geen pincode opgegeven voor \"%s\"."
 
 #: prefs.js:1468
 msgid "Imported secrets:"
 msgstr "Geïmporteerde geheimen:"
 
 #: prefs.js:1473
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d secrets."
-msgstr "Het geheim kan niet worden ingesteld."
+msgstr "Het importeren van %d geheimen is mislukt."
 
 #: prefs.js:1479
 msgid "Some secrets were not imported:"
-msgstr ""
+msgstr "Sommige geheimen zijn niet geïmporteerd:"
 
 #: prefs.js:1503
 msgid "Copied all OTP secrets to clipboard."
@@ -322,14 +327,13 @@ msgid "Deleting secret:"
 msgstr "Geheim verwijderen:"
 
 #: prefs.js:1749
-#, fuzzy
 msgid "Failed to remove secret: the OTP collection is locked."
-msgstr "Het geheim kan niet worden verwijderd. Is het geheim vergrendeld?"
+msgstr "Kon het geheim niet verwijderen: de OTP-verzameling is vergrendeld."
 
 #: prefs.js:1750
-#, fuzzy
 msgid "Failed to remove secret: it was not found in the keyring."
-msgstr "Het geheim kan niet worden verwijderd. Is het geheim vergrendeld?"
+msgstr ""
+"Kon het geheim niet verwijderen: het werd niet in de sleutelbos aangetroffen."
 
 #: prefs.js:1753
 msgid "Deleted secret:"
@@ -400,18 +404,22 @@ msgstr ""
 
 #: prefs.js:1880
 msgid "Maximum menu height"
-msgstr ""
+msgstr "Maximale menuhoogte"
 
 #: prefs.js:1881
 msgid ""
 "Maximum height of the OTP secrets menu, as a percentage of the screen height."
 msgstr ""
+"Maximale hoogte van het menu met OTP-geheimen, uitgedrukt als percentage van "
+"de schermhoogte."
 
 #: prefs.js:1882
 msgid ""
 "Use this to customize how much vertical space the list of OTP secrets can "
 "occupy on screen."
 msgstr ""
+"Gebruik dit om aan te passen hoeveel verticale ruimte de lijst met OTP-"
+"geheimen op het scherm mag innemen."
 
 #: base32.js:28
 msgid "Invalid base32 input; missing padding."
@@ -459,7 +467,7 @@ msgstr "De otp-verificatiecode kan niet worden gekopieerd."
 
 #: myFileDialog.js:46
 msgid "_Open"
-msgstr ""
+msgstr "_Openen"
 
 #: secretUtils.js:241
 msgid "Failed to lookup secret."
@@ -519,89 +527,92 @@ msgid ""
 "server, so it cannot be used outside that app. Ask your administrator for a "
 "\"software TOTP\" binding, which produces a standard otpauth QR code."
 msgstr ""
+"Dit is een QR-code voor koppeling met de Avanpost Authenticator: het geheim "
+"wordt door de server verstrekt en kan daarom niet buiten die app worden "
+"gebruikt. Vraag je beheerder om een ​​'software-TOTP'-koppeling; hiermee wordt "
+"een standaard 'otpauth'-QR-code gegenereerd."
 
 #: importers.js:309
 msgid "The URI has an empty \"secret\" parameter."
-msgstr ""
+msgstr "De URI bevat een lege \"secret\"-parameter."
 
 #: importers.js:312 importers.js:343
 msgid "The URI contains no secret."
-msgstr ""
+msgstr "De URI bevat geen geheim."
 
 #: importers.js:323
-#, fuzzy
 msgid "Not an \"otpauth://\" URI."
-msgstr "'otpauth://'-URI's importeren"
+msgstr "Geen \"otpauth://\"-URI."
 
 #: importers.js:340
 msgid "Unsupported OTP URI:"
-msgstr ""
+msgstr "Niet-ondersteunde OTP-URI:"
 
 #: pins.js:39 pins.js:126
 msgid "Yandex PIN"
-msgstr ""
+msgstr "Yandex-pincode"
 
 #: pins.js:70
 msgid "_Skip"
-msgstr ""
+msgstr "_Overslaan"
 
 #: pins.js:121
 #, javascript-format
 msgid "The code for \"%s\" is computed from a PIN that Yandex does not export."
 msgstr ""
+"De code voor \"%s\" wordt berekend op basis van een pincode die Yandex niet "
+"exporteert."
 
 #: yaotp.js:147
-#, fuzzy
 msgid "Invalid Yandex secret."
-msgstr "Nieuw geheim gecreëerd."
+msgstr "Ongeldig Yandex-geheim."
 
 #: yaotp.js:162 yaotp.js:192
 msgid "Invalid Yandex secret: too short."
-msgstr ""
+msgstr "Ongeldig Yandex-geheim: te kort."
 
 #: yaotp.js:206
 msgid "Invalid Yandex secret: checksum mismatch."
-msgstr ""
+msgstr "Ongeldig Yandex-geheim: controlesom komt niet overeen."
 
 #: yaotp.js:298
-#, fuzzy
 msgid "URI host should be \"yaotp\"."
-msgstr "De uri-host dient ‘hotp’ te zijn"
+msgstr "De URI-host moet \"yaotp\" zijn."
 
 #: yaotp.js:319
 msgid "URI is missing the secret."
-msgstr ""
+msgstr "De URI mist het geheim."
 
 #: yaotp.js:390
 msgid "Invalid secret payload format!"
-msgstr ""
+msgstr "Ongeldig formaat van de geheime payload!"
 
 #: yaotp.js:426
 msgid "Yandex OTP requires a PIN."
-msgstr ""
+msgstr "Voor Yandex OTP is een pincode vereist."
 
 #: yaotp.js:427
 msgid "Pick digits in the scheme setting if the app shows a numeric code."
 msgstr ""
+"Kies cijfers in de schema-instelling als de app een numerieke code weergeeft."
 
 #: yaotp.js:430
 msgid "The PIN must consist of digits."
-msgstr ""
+msgstr "De pincode moet uit cijfers bestaan."
 
 #: yaotp.js:435
-#, fuzzy
 msgid "Invalid PIN length."
-msgstr "Ongeldig algoritme."
+msgstr "Ongeldige lengte van de pincode."
 
 #: yaotp.js:439 yaotp.js:490
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Invalid PIN length: expected %d digits."
-msgstr "Ongeldig algoritme."
+msgstr "Ongeldige lengte van pincode: %d cijfers verwacht."
 
 #: yaotp.js:627
 #, javascript-format
 msgid "Unknown scheme: \"%s\""
-msgstr ""
+msgstr "Onbekend schema: \"%s\""
 
 #~ msgid "Paste all \"otpauth://\" URIs you want to import, one per line."
 #~ msgstr "Plak alle te importeren ‘otpauth://’-uri's, een per regel."
