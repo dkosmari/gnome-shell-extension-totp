@@ -39,7 +39,8 @@
       <range min="10" max="100"/>
       <summary>Maximum height of the OTP secrets menu, as a percentage of the screen height.</summary>
       <description>
-        Use this to customize how much vertical space the list of OTP secrets can occupy on screen.
+        Use this to customize how much vertical space the list of OTP secrets can occupy on
+        screen.
       </description>
     </key>
   </schema>

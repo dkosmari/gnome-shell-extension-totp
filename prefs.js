@@ -435,7 +435,7 @@ class SecretDialog extends Gtk.Dialog {
             subtitle: _('Choose what the Yandex app shows: letters (with a PIN) or digits.')
         });
         this.#ui.scheme.model = makeStringList(
-            _('Auto'),
+            _('Automatic'),
             _('Letters (old, with PIN)'),
             _('Digits (new)'));
         this.#ui.scheme.visible = false;
@@ -1448,7 +1448,8 @@ class SecretsGroup extends Adw.PreferencesGroup {
                         const pin = await Pins.ask_pin(this.root, otp);
                         if (pin === null) {
                             ++skipped;
-                            problems.push(_('No PIN given:') + ` ${otp.issuer}: ${otp.name}`);
+                            const label = `${otp.issuer}: ${otp.name}`;
+                            problems.push(_('No PIN given for "%s".').format(label));
                             continue;
                         }
                     }
@@ -1469,13 +1470,13 @@ class SecretsGroup extends Adw.PreferencesGroup {
 
             if (problems.length)
                 this.root?.add_toast(new Adw.Toast({
-                    title: _('Not imported:') + ` ${problems.length}`,
+                    title: _('Failed to import %d secrets.').format(problems.length),
                     timeout: 10
                 }));
 
             if (problems.length || skipped)
                 reportError(this.root, new Error(
-                    _('Some entries were not imported:') + '\n\n'
+                    _('Some secrets were not imported:') + '\n\n'
                     + problems.map(p => '• ' + p).join('\n')));
 
             await this.refreshRows();
@@ -1876,7 +1877,7 @@ class OptionsGroup extends Adw.PreferencesGroup {
         this.add(cb_clear_delay);
 
         const menu_max_height = new SpinRow({
-            title: _('Menu maximum height'),
+            title: _('Maximum menu height'),
             subtitle: _('Maximum height of the OTP secrets menu, as a percentage of the screen height.'),
             tooltip_text: _('Use this to customize how much vertical space the list of OTP secrets can occupy on screen.'),
             adjustment: new Gtk.Adjustment({
