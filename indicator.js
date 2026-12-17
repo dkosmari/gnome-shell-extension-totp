@@ -23,13 +23,14 @@ const YaOTP       = Me.imports.yaotp.YaOTP;
 
 const _ = ExtensionUtils.gettext;
 
-
-function copyToClipboard(text)
+function copyToClipboard(text, show_code = true)
 {
     // this runs inside gnome-shell, so we use St
     let clipboard = St.Clipboard.get_default();
     clipboard.set_text(St.ClipboardType.PRIMARY, text);
     clipboard.set_text(St.ClipboardType.CLIPBOARD, text);
+    if (!show_code)
+        text = '';
     Main.notify(_('OTP code copied to clipboard.'), text);
 }
 
@@ -264,7 +265,8 @@ class Indicator extends PanelMenu.Button {
             const code = otp.code();
             if (otp.type == 'HOTP')
                 await SecretUtils.incrementHOTP(otp);
-            copyToClipboard(code);
+            const settings = ExtensionUtils.getSettings();
+            copyToClipboard(code, settings.get_boolean('show-code-notification'));
         }
         catch (e) {
             logError(e);
