@@ -655,6 +655,7 @@ class CopyCodeButton extends Gtk.Button {
 
 
     #code = null;
+    #counter;
     #expiry = 0;
     #label;
     #level;
@@ -668,6 +669,8 @@ class CopyCodeButton extends Gtk.Button {
             tooltip_text: _('Copy code to clipboard.'),
             valign: Gtk.Align.CENTER,
         });
+
+        this.add_css_class('otp-copy-button');
 
         this.#otp = otp;
 
@@ -684,7 +687,7 @@ class CopyCodeButton extends Gtk.Button {
         this.#label = new Gtk.Label({
             label: _('Unlock'),
             use_markup: false,
-            width_chars: 10
+            width_chars: 10,
         });
         box.append(this.#label);
 
@@ -702,6 +705,13 @@ class CopyCodeButton extends Gtk.Button {
             this.#level.add_offset_value('low', 5);
 
             box.append(this.#level);
+        } else {
+            this.#counter = new Gtk.Label({
+                label: '◐',
+            });
+            this.#counter.add_css_class('hotp-counter');
+
+            box.append(this.#counter);
         }
 
         this.#update_source = GLib.timeout_add(GLib.PRIORITY_DEFAULT,
@@ -757,6 +767,9 @@ class CopyCodeButton extends Gtk.Button {
                     }
                 } else if (type == 'HOTP') {
                     this.#otp.counter = parseInt(item.get_attributes().counter);
+                    const symbols = "◐◓◑◒";
+                    const idx = this.#otp.counter % symbols.length;
+                    this.#counter.label = symbols[idx];
                     this.#code = this.#otp.code();
                 }
             }
@@ -1835,7 +1848,7 @@ class OptionsGroup extends Adw.PreferencesGroup {
             settings: settings,
             key: 'qrencode-cmd',
             title: _('QR generator'),
-            tooltip_text: _('This command must read text from standard input, and write an image to the standard output.')
+            tooltip_text: _('This command must read text from standard input, and write an image to the standard output')
         });
         this.add(this.#qrencode);
 
@@ -1843,7 +1856,7 @@ class OptionsGroup extends Adw.PreferencesGroup {
             settings: settings,
             key: 'qrimage-cmd',
             title: _('QR reader'),
-            tooltip_text: _('This command must read an image from the standard input, and print the decoded URI to the standard output.')
+            tooltip_text: _('This command must read an image from the standard input, and print the decoded URI to the standard output')
         });
         this.add(this.#qrimage);
 
@@ -1857,8 +1870,8 @@ class OptionsGroup extends Adw.PreferencesGroup {
 
         const cb_clear_delay = new SpinRow({
             title: _('Clipboard clear delay'),
-            subtitle: _('Sensitive data is cleared from the clipboard after this many seconds.'),
-            tooltip_text: _('When exporting sensitive data ("otpauth://" URIs) they will be cleared from the clipboard after this time has passed. Authentication codes are not cleared.'),
+            subtitle: _('Time to clear sensitive data from the clipboard, in seconds'),
+            tooltip_text: _('After copying sensitive data ("otpauth://" URIs), it will be cleared from the clipboard after this many seconds have passed. Generated OTP codes are not cleared.'),
             adjustment: new Gtk.Adjustment({
                 value: 30,
                 lower: 1,
@@ -1877,9 +1890,9 @@ class OptionsGroup extends Adw.PreferencesGroup {
         this.add(cb_clear_delay);
 
         const menu_max_height = new SpinRow({
-            title: _('Maximum menu height'),
-            subtitle: _('Maximum height of the OTP secrets menu, as a percentage of the screen height.'),
-            tooltip_text: _('Use this to customize how much vertical space the list of OTP secrets can occupy on screen.'),
+            title: _('Maximum OTP menu height'),
+            subtitle: _('Maximum height of the OTP secrets menu, as a percentage of the screen height'),
+            tooltip_text: _('Control how much vertical space the list of OTP secrets can occupy on screen'),
             adjustment: new Gtk.Adjustment({
                 value: 80,
                 lower: 10,
@@ -1896,22 +1909,23 @@ class OptionsGroup extends Adw.PreferencesGroup {
                       Gio.SettingsBindFlags.DEFAULT);
 
         this.add(menu_max_height);
-        const copy_notification = new Adw.ActionRow({
-            title: _('Copy notification'),
-            subtitle: _('Show a notification when an OTP code is copied to the clipboard.'),
-            tooltip_text: _('The notification includes the copied code. Disable this if the notifications could expose the code, for example when sharing the screen.'),
+
+        const code_notification = new Adw.ActionRow({
+            title: _('Show the OTP code in copy notifications'),
+            subtitle: _('Disable this to keep the OTP code hidden from your screen'),
+            tooltip_text: _('Include the OTP code in the desktop notifications when copied to the clipboard'),
         });
-        const copy_notification_switch = new Gtk.Switch({
+        const code_notification_switch = new Gtk.Switch({
             active: true,
             valign: Gtk.Align.CENTER,
         });
-        settings.bind('show-copy-notification',
-                      copy_notification_switch, 'active',
+        settings.bind('show-code-notification',
+                      code_notification_switch, 'active',
                       Gio.SettingsBindFlags.DEFAULT);
-        copy_notification.add_suffix(copy_notification_switch);
-        copy_notification.activatable_widget = copy_notification_switch;
+        code_notification.add_suffix(code_notification_switch);
+        code_notification.activatable_widget = code_notification_switch;
 
-        this.add(copy_notification);
+        this.add(code_notification);
     }
 
 

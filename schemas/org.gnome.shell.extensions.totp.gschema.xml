@@ -4,7 +4,7 @@
           path="/org/gnome/shell/extensions/totp/">
     <key name="qrencode-cmd" type="s">
       <default>"qrencode --size=10 --output=-"</default>
-      <summary>Command to generate QR codes.</summary>
+      <summary>Command to generate QR codes</summary>
       <description>
         The data to be encoded is provided to this command as text through the standard
         input, and it must write an image to the standard output.
@@ -12,7 +12,7 @@
     </key>
     <key name="qrimage-cmd" type="s">
       <default>"zbarimg --raw --quiet --nodbus -"</default>
-      <summary>Command to decode QR codes from image files.</summary>
+      <summary>Command to decode QR codes from image files</summary>
       <description>
         The command must read an image from standard input, and print the decoded URI to
         the standard output.
@@ -20,35 +20,35 @@
     </key>
     <key name="qrscan-cmd" type="s">
       <default>"zbarcam --raw --quiet --oneshot"</default>
-      <summary>Command to scan QR codes from the webcam.</summary>
+      <summary>Command to scan QR codes from the webcam</summary>
       <description>
-        The command must print the decoded URI to the standard output.
+        This command must capture an image from a camera, and print the decoded URI to the
+        standard output.
       </description>
     </key>
     <key name="clipboard-clear-delay" type="u">
       <default>30</default>
       <range min="1"/>
-      <summary>Sensitive data is cleared from the clipboard after this many seconds.</summary>
+      <summary>Time to clear sensitive data from the clipboard, in seconds</summary>
       <description>
-        When exporting sensitive data ("otpauth://" URIs) they will be cleared from the
-        clipboard after this time has passed. Authentication codes are not cleared.
+        After copying sensitive data ("otpauth://" URIs), it will be cleared from the clipboard
+        after this many seconds have passed. Generated OTP codes are not cleared.
       </description>
     </key>
     <key name="menu-max-height" type="u">
       <default>80</default>
       <range min="10" max="100"/>
-      <summary>Maximum height of the OTP secrets menu, as a percentage of the screen height.</summary>
+      <summary>Maximum height of the OTP secrets menu, as a percentage of the screen height</summary>
       <description>
-        Use this to customize how much vertical space the list of OTP secrets can occupy on
-        screen.
+        Control how much vertical space the list of OTP secrets can occupy on screen.
       </description>
     </key>
-    <key name="show-copy-notification" type="b">
+    <key name="show-code-notification" type="b">
       <default>true</default>
-      <summary>Show a notification when an OTP code is copied to the clipboard.</summary>
+      <summary>Show the OTP code in copy notifications</summary>
       <description>
-        The notification includes the copied code. Disable this if the notifications
-        could expose the code, for example when sharing the screen.
+        Include the OTP code in the desktop notifications when copied to the clipboard. Disable
+        this to keep the code hidden from your screen.
       </description>
     </key>
   </schema>

@@ -3,16 +3,27 @@ button.otp-sort-button {
     min-height: 16px;
 }
 
-levelbar.totp-code-level > trough > block.filled.full {
+button.otp-copy-button {
+    min-width: 8em;
+}
+
+levelbar.totp-code-level trough {
+    min-width: 0.8em;
+}
+
+levelbar.totp-code-level trough block.filled.full {
     background-color: @success_color;
 }
 
-levelbar.totp-code-level > trough > block.filled.high {
+levelbar.totp-code-level trough block.filled.high {
     background-color: @warning_color;
 }
 
-levelbar.totp-code-level > trough > block.filled.low {
+levelbar.totp-code-level trough block.filled.low {
     background-color: @error_color;
+}
+
+label.hotp-counter {
 }
 
 window.qr-export-window {
