@@ -43,5 +43,13 @@
         screen.
       </description>
     </key>
+    <key name="show-copy-notification" type="b">
+      <default>true</default>
+      <summary>Show a notification when an OTP code is copied to the clipboard.</summary>
+      <description>
+        The notification includes the copied code. Disable this if the notifications
+        could expose the code, for example when sharing the screen.
+      </description>
+    </key>
   </schema>
 </schemalist>
