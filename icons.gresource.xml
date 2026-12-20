@@ -4,5 +4,9 @@
     <file preprocess="xml-stripblanks" alias="qr-code-symbolic.svg">icons/qr-code-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="document-export-symbolic.svg">icons/document-export-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="document-import-symbolic.svg">icons/document-import-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="counter-sync-0-symbolic.svg">icons/counter-sync-0-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="counter-sync-90-symbolic.svg">icons/counter-sync-90-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="counter-sync-180-symbolic.svg">icons/counter-sync-180-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="counter-sync-270-symbolic.svg">icons/counter-sync-270-symbolic.svg</file>
   </gresource>
 </gresources>
