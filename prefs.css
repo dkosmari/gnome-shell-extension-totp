@@ -8,7 +8,7 @@ button.otp-copy-button {
 }
 
 levelbar.totp-code-level trough {
-    min-width: 0.8em;
+    min-width: 1em;
 }
 
 levelbar.totp-code-level trough block.filled.full {
@@ -23,7 +23,8 @@ levelbar.totp-code-level trough block.filled.low {
     background-color: @error_color;
 }
 
-label.hotp-counter {
+image.hotp-counter {
+    min-width: 1em;
 }
 
 window.qr-export-window {

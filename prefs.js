@@ -46,6 +46,7 @@ const SpinRow = Adw.SpinRow ?? MySpinRow;
 const FileDialog = Gtk.FileDialog ?? MyFileDialog;
 Gio._promisify(FileDialog.prototype, 'open', 'open_finish');
 
+
 function joinLabel(issuer, name)
 {
     if (!issuer)
@@ -199,17 +200,17 @@ function uri2OTP(uri)
 }
 
 
-/*
-function adwCheckVersion(req_major, req_minor)
+function getCounterIconName(counter)
 {
-    const major = Adw.get_major_version();
-    if (major < req_major)
-        return false;
-    if (major > req_major)
-        return true;
-    return Adw.get_minor_version() >= req_minor;
+    const names = [
+        'counter-sync-90-symbolic',
+        'counter-sync-0-symbolic',
+        'counter-sync-270-symbolic',
+        'counter-sync-180-symbolic',
+    ];
+    const idx = counter % names.length;
+    return names[idx];
 }
-*/
 
 
 class ScanQRButton extends Gtk.Button {
@@ -706,8 +707,8 @@ class CopyCodeButton extends Gtk.Button {
 
             box.append(this.#level);
         } else {
-            this.#counter = new Gtk.Label({
-                label: '◐',
+            this.#counter = new Gtk.Image({
+                icon_name: getCounterIconName(this.#otp.counter)
             });
             this.#counter.add_css_class('hotp-counter');
 
@@ -767,9 +768,7 @@ class CopyCodeButton extends Gtk.Button {
                     }
                 } else if (type == 'HOTP') {
                     this.#otp.counter = parseInt(item.get_attributes().counter);
-                    const symbols = "◐◓◑◒";
-                    const idx = this.#otp.counter % symbols.length;
-                    this.#counter.label = symbols[idx];
+                    this.#counter.icon_name = getCounterIconName(this.#otp.counter);
                     this.#code = this.#otp.code();
                 }
             }
